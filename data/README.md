@@ -202,3 +202,108 @@
 - `che.pdf` — Довідкові матеріали з **хімії** (3 сторінки: періодична система, таблиця розчинності, ряд активності металів)
 
 Щоб оновити довідник, замініть відповідний PDF-файл у `/data/dodmats/` зі збереженням назви файлу (`math.pdf`, `phy.pdf` або `che.pdf`). Детальніше див. у [`data/dodmats/README.md`](./dodmats/README.md).
+
+---
+
+## 7. Альтернативний формат тестів: `math-v2`
+
+Крім стандартної схеми (`nmt-v1`), тренажер підтримує схему **`math-v2`**, де один JSON-файл може містити масив завдань одразу з кількох тестів (групуються за полем `testId`).
+
+### Як явно вказати формат `math-v2`
+
+1. **У самому JSON-файлі (обгортка):**
+   ```json
+   {
+     "format": "math-v2",
+     "subject": "math",
+     "durationMinutes": 60,
+     "imageBaseUrl": "https://example.com",
+     "tests": [
+       {
+         "id": "2026_demo#1",
+         "testId": "2026_demo",
+         "testLabel": "2026 Демоваріант НМТ",
+         "qNum": 1,
+         "kind": "choice",
+         "q": "Обчисліть $\\log_3 9$.",
+         "opts": ["$1$", "$2$", "$3$", "$4$", "$9$"],
+         "ans": "Б",
+         "method": "Означення логарифма",
+         "step1": "$3^2 = 9$"
+       }
+     ]
+   }
+   ```
+   *(Замість ключа `tests` також підтримуються `questions`, `items` або `data`.)*
+2. **Через пропс `<NmtTrainerRoot format="math-v2" imageBaseUrl="..." />`** або другий аргумент **`createTestCatalog(rawTests, { format: 'math-v2', imageBaseUrl })`**.
+3. **Через URL-параметр (iframe):** `?tests=/path/to/y2026.json&format=math-v2&imgBase=https://example.com`.
+4. **Автовизначення (`format: "auto"`, за замовчуванням):** чисті масиви завдань `math-v2` розпізнаються автоматично.
+
+### Відповідність типів завдань (`kind`)
+
+| `kind` у `math-v2` | Тип у тренажері | Ключ відповіді |
+| :--- | :--- | :--- |
+| `choice` | `radio` (підтримує `opts`, `optImgs` або обидва) | `ans` (`А–Д`) |
+| `match` | `match` (підтримує `matchRows`, `matchRowImgs`, `matchCols`) | `matchAns` (масив літер) |
+| `numeric` | `text` | `numAns` |
+| `multi_numeric` | `double_text` | `multiAns` (2 значення) |
+| `open` | `text` (`isOpen: true`, самоперевірка за поясненням) | `openAns`, `openMaxScore` |
+
+Формули `$$...$$` / `$...$`, `**жирний**` текст і переноси рядків `\n` автоматично конвертуються у формат `\[...\]` / `\(...\)` та безпечний HTML, а поля `method`, `step1–step3`, `origExp`, `trick` та `imgExps` об’єднуються у блок `пояснення`.
+
+---
+
+## 8. Альтернативний формат тестів: `physics-v2`
+
+Для файлів тестів із фізики підтримується окремий формат **`physics-v2`**, який відрізняється від `math-v2` структурою ключів і варіантів.
+
+### Основні відмінності від `math-v2`
+
+- Предмет за замовчуванням: **`phy`** (Фізика).
+- `choice.ans` задається як **0-based індекс** (`0..4` → `A..E`), а не кирилична літера.
+- `matchRows` і `matchCols` є масивами об’єктів **`{ k, t, img? }`** (підтримуються варіанти, що складаються лише із зображення).
+- `matchAns` є словником вигляду **`{ "1": "e", "2": "d", ... }`** із малими латинськими літерами (нормалізуються до `A–H`; ключі, яких немає у `matchRows`, ігноруються).
+- Пояснення зберігається в одному полі **`exp`** (+ необов’язкові **`imgExps`**).
+- Назва тесту формується автоматично з `testId`, `year` та `examType` (`NMT` / `ZNO`), якщо поле `testLabel` відсутнє.
+- Підтримуються HTML-сутності (напр. `&ordm;`) та pipe-таблиці (`| ... | ...`) в тексті умови й пояснення.
+
+### Як явно вказати формат `physics-v2`
+
+1. **У самому JSON-файлі (обгортка):**
+   ```json
+   {
+     "format": "physics-v2",
+     "subject": "phy",
+     "durationMinutes": 60,
+     "imageBaseUrl": "https://example.com",
+     "tests": [
+       {
+         "id": "2026_demo_q1",
+         "testId": "2026_demo",
+         "qNum": 1,
+         "year": 2026,
+         "examType": "NMT",
+         "qid": "39745",
+         "kind": "choice",
+         "q": "Визначте одиницю сили в СІ.",
+         "opts": ["Н", "Дж", "Вт", "Па"],
+         "ans": 0,
+         "exp": "Одиниця сили в СІ — ньютон (Н)."
+       }
+     ]
+   }
+   ```
+   *(Замість ключа `tests` також підтримуються `questions`, `items` або `data`.)*
+2. **Через пропс `<NmtTrainerRoot format="physics-v2" imageBaseUrl="..." />`** або **`createTestCatalog(rawTests, { format: 'physics-v2', imageBaseUrl })`**.
+3. **Через URL-параметр (iframe):** `?tests=/path/to/y2026.json&format=physics-v2&imgBase=https://example.com`.
+4. **Автовизначення (`format: "auto"`, за замовчуванням):** файли `physics-v2` автоматично відрізняються від `math-v2` та `nmt-v1`.
+
+### Відповідність типів завдань (`kind`)
+
+| `kind` у `physics-v2` | Тип у тренажері | Ключ відповіді |
+| :--- | :--- | :--- |
+| `choice` | `radio` (підтримує `opts`, `optImgs` або обидва) | `ans` (індекс `0–4`) |
+| `match` | `match` (`matchRows`/`matchCols` як `{ k, t, img? }`) | `matchAns` (словник `{ "1": "e" }`) |
+| `numeric` | `text` | `numAns` |
+| `multi_numeric` | `double_text` | `multiAns` (2 значення) |
+| `info` | `text` (`isOpen: true`, самоперевірка без впливу на макс. автобал) | `numAns` / `openAns` (необов’язково) |

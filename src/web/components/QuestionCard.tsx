@@ -427,6 +427,28 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       return null;
     }
 
+    if (question.isOpen) {
+      return (
+        <textarea
+          className="short-answer-input"
+          rows={4}
+          style={{
+            width: '100%',
+            maxWidth: 640,
+            padding: '10px 12px',
+            fontFamily: 'inherit',
+            fontSize: 15,
+            lineHeight: 1.5,
+            resize: 'vertical',
+            textAlign: 'left',
+          }}
+          placeholder="Введіть розгорнуту відповідь для подальшої самоперевірки"
+          value={typeof draftAnswer === 'string' ? draftAnswer : ''}
+          onChange={(e) => onDraftChange(e.target.value)}
+        />
+      );
+    }
+
     return (
       <input
         type="text"
@@ -476,7 +498,21 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         </div>
       )}
 
-      <div className="question-number">Завдання {question.num}</div>
+      <div className="question-number">
+        Завдання {question.num}
+        {question.isOpen && (
+          <span
+            style={{
+              marginLeft: 10,
+              fontSize: 13,
+              fontWeight: 600,
+              color: '#666',
+            }}
+          >
+            (відкрита відповідь{question.points ? `, до ${question.points} б.` : ''})
+          </span>
+        )}
+      </div>
 
       <div className="question-text">
         <MathHtml

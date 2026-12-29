@@ -15,6 +15,7 @@ import {
 import type {
   ExamResults,
   TestCatalog,
+  TestFormat,
   TrainerEngineOptions,
 } from '../trainer';
 import { NmtApp } from './NmtApp';
@@ -23,7 +24,7 @@ import type { NmtWebConfig } from './config';
 /** Вхідні параметри готового вбудованого компонента `NmtTrainerRoot`. */
 export interface NmtTrainerRootProps {
   /**
-   * Масив JSON-тестів (сирих об'єктів у форматі `/data/test.schema.json`) або готовий `TestCatalog`.
+   * Масив JSON-тестів (формату `nmt-v1`, `math-v2` або `physics-v2`) чи готовий `TestCatalog`.
    * Можна поєднувати або замінювати параметром `globModules`.
    */
   tests?: unknown[] | TestCatalog;
@@ -32,6 +33,15 @@ export interface NmtTrainerRootProps {
    * якщо батьківський проєкт хоче автоматично підхоплювати всі JSON-файли зі своєї папки.
    */
   globModules?: Record<string, unknown>;
+  /**
+   * Явний ідентифікатор схеми вхідних JSON-файлів (`'nmt-v1'`, `'math-v2'`, `'physics-v2'` або `'auto'`).
+   * За замовчуванням `'auto'` — формат визначається автоматично.
+   */
+  format?: TestFormat;
+  /** Необов'язковий префікс URL для відносних шляхів до зображень у тестах `math-v2` і `physics-v2`. */
+  imageBaseUrl?: string;
+  /** Тривалість тесту у хвилинах за замовчуванням (для `math-v2` і `physics-v2`, якщо не задано — 60 хв). */
+  defaultDurationMinutes?: number;
   /** Налаштування рушія: тривалість блоків, стартовий екран, режим, початковий тест, античит. */
   options?: TrainerEngineOptions;
   /** Налаштування вигляду вебінтерфейсу `/src/web/` (назва, логотип, довідники, режими). */
@@ -61,6 +71,9 @@ function isTestCatalog(value: unknown): value is TestCatalog {
 export const NmtTrainerRoot: React.FC<NmtTrainerRootProps> = ({
   tests,
   globModules,
+  format = 'auto',
+  imageBaseUrl,
+  defaultDurationMinutes,
   options,
   config,
   onComplete,
@@ -77,8 +90,12 @@ export const NmtTrainerRoot: React.FC<NmtTrainerRootProps> = ({
     if (Array.isArray(tests)) {
       rawList.push(...tests);
     }
-    return createTestCatalog(rawList);
-  }, [tests, globModules]);
+    return createTestCatalog(rawList, {
+      format,
+      imageBaseUrl,
+      durationMinutes: defaultDurationMinutes,
+    });
+  }, [tests, globModules, format, imageBaseUrl, defaultDurationMinutes]);
 
   const engine = useMemo(() => {
     return new NmtTrainerEngine(catalog, options);

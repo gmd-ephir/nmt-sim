@@ -9,7 +9,7 @@
 Проєкт побудований за тришаровою моделлю, з’єднаною у [`src/App.tsx`](src/App.tsx) та публічній точці для зовнішніх підпроєктів [`src/index.ts`](src/index.ts):
 
 1. **`/src/trainer/` — Незалежне headless-ядро (TypeScript)**
-   - Містить типи (`types.ts`), каталог і парсер JSON (`registry.ts`), таймер (`timer.ts`), рушій станів (`engine.ts`), систему оцінювання (`scoring.ts`) та публічну точку входу (`index.ts`).
+   - Містить типи (`types.ts`), каталог і парсер JSON (`registry.ts`), парсери альтернативних схем `math-v2` (`mathV2.ts`) і `physics-v2` (`physicsV2.ts`), таймер (`timer.ts`), рушій станів (`engine.ts`), систему оцінювання (`scoring.ts`) та публічну точку входу (`index.ts`).
    - **ЖОРСТКЕ ОБМЕЖЕННЯ:** у `/src/trainer/` категорично заборонені імпорти з `react`, `react-dom`, `/src/web/`, а також звернення до `window` чи `document`. Перевіряйте командою:
      ```bash
      grep -rnE "react|web|document|window" src/trainer/

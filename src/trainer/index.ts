@@ -20,6 +20,22 @@ export {
   parseTestJson,
 } from './registry';
 export {
+  convertMathV2MarkupToHtml,
+  isMathV2Data,
+  isMathV2Item,
+  isMathV2Wrapped,
+  parseMathV2Tests,
+} from './mathV2';
+export type { MathV2QuestionKind } from './mathV2';
+export {
+  convertPhysicsV2MarkupToHtml,
+  isPhysicsV2Data,
+  isPhysicsV2Item,
+  isPhysicsV2Wrapped,
+  parsePhysicsV2Tests,
+} from './physicsV2';
+export type { PhysicsV2QuestionKind } from './physicsV2';
+export {
   NMT_SUBJECT_SCORE_SPECS,
   estimateNmtScaleScore,
   evaluateQuestion,
@@ -41,6 +57,7 @@ export type {
   FontSizeLevel,
   MatchPair,
   NavView,
+  ParseTestOptions,
   QuestionScoreResult,
   QuestionType,
   ReferenceSubject,
@@ -50,6 +67,7 @@ export type {
   SubjectScoreResult,
   TestCatalog,
   TestDefinition,
+  TestFormat,
   TestQuestion,
   TrainerEngineOptions,
   TrainerState,

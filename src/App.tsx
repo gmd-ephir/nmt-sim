@@ -10,7 +10,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { loadTestsFromUrls } from './trainer';
-import type { ExamMode, ExamResults, SubjectId, TrainerEngineOptions } from './trainer';
+import type { ExamMode, ExamResults, SubjectId, TestFormat, TrainerEngineOptions } from './trainer';
 import { NmtTrainerRoot } from './web';
 import type { NmtWebConfig } from './web';
 
@@ -25,6 +25,8 @@ const dataModules = import.meta.glob('/data/*.json', { eager: true }) as Record<
 
 interface UrlBootConfig {
   testUrls: string[];
+  format: TestFormat;
+  imageBaseUrl?: string;
   options: TrainerEngineOptions;
   webConfig: NmtWebConfig;
 }
@@ -36,6 +38,16 @@ function readUrlBootConfig(): UrlBootConfig {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
+
+  const formatParam = params.get('format');
+  const format: TestFormat =
+    formatParam === 'math-v2' ||
+    formatParam === 'physics-v2' ||
+    formatParam === 'nmt-v1' ||
+    formatParam === 'auto'
+      ? formatParam
+      : 'auto';
+  const imageBaseUrl = params.get('imgBase')?.trim() || undefined;
 
   const modeParam = params.get('mode');
   const initialMode: ExamMode | undefined =
@@ -63,6 +75,8 @@ function readUrlBootConfig(): UrlBootConfig {
 
   return {
     testUrls,
+    format,
+    imageBaseUrl,
     options: {
       strictAntiCheat: false,
       fullNmtBlockDurationMinutes: 120,
@@ -127,6 +141,8 @@ export default function App() {
     <NmtTrainerRoot
       tests={remoteTests && remoteTests.length > 0 ? remoteTests : undefined}
       globModules={remoteTests && remoteTests.length > 0 ? undefined : dataModules}
+      format={boot.format}
+      imageBaseUrl={boot.imageBaseUrl}
       options={boot.options}
       config={boot.webConfig}
       onComplete={handleComplete}

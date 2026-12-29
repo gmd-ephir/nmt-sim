@@ -231,6 +231,12 @@ export function formatCorrectAnswer(q: TestQuestion): string {
     if (parts.length > 0) return parts.join('<br />');
   }
 
+  if (q.isOpen) {
+    return q.openAnswer
+      ? escapeHtml(q.openAnswer)
+      : 'Відкрите завдання (самоперевірка за поясненням)';
+  }
+
   const c = q.correct;
   if (c === undefined || c === null) return 'Ключ не вказано';
 
@@ -326,8 +332,9 @@ export function evaluateQuestion(
     }
   }
 
-  const hasAnswerKey =
-    q.type === 'cloze'
+  const hasAnswerKey = q.isOpen
+    ? false
+    : q.type === 'cloze'
       ? Object.keys(clozeCorrectMap).length > 0
       : q.correct !== undefined && q.correct !== null;
 
@@ -553,7 +560,14 @@ export function scoreTest(test: TestDefinition, savedAnswers: AnswerMap): Subjec
     Math.round(questionResults.reduce((sum, r) => sum + r.earnedPoints, 0) * 100) / 100;
   const maxPoints =
     Math.round(questionResults.reduce((sum, r) => sum + r.maxPoints, 0) * 100) / 100;
-  const minThresholdPoints = getMinThresholdPoints(test.subject, maxPoints);
+  const autoMaxPoints =
+    Math.round(
+      questionResults
+        .filter((r) => r.hasAnswerKey)
+        .reduce((sum, r) => sum + r.maxPoints, 0) * 100,
+    ) / 100;
+  const scaleMaxPoints = hasFullAnswerKey ? maxPoints : autoMaxPoints;
+  const minThresholdPoints = getMinThresholdPoints(test.subject, scaleMaxPoints);
 
   return {
     testId: test.id,
@@ -566,7 +580,10 @@ export function scoreTest(test: TestDefinition, savedAnswers: AnswerMap): Subjec
     maxPoints,
     minThresholdPoints,
     hasFullAnswerKey,
-    nmtScaleScore: anyAnswerKey ? estimateNmtScaleScore(earnedPoints, maxPoints, test.subject) : null,
+    nmtScaleScore:
+      anyAnswerKey && scaleMaxPoints > 0
+        ? estimateNmtScaleScore(earnedPoints, scaleMaxPoints, test.subject)
+        : null,
     questions: questionResults,
   };
 }

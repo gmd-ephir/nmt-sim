@@ -65,9 +65,11 @@
 | Файл | Призначення |
 | :--- | :--- |
 | [`types.ts`](src/trainer/types.ts) | Усі доменні типи та контракти: режими іспиту (`ExamMode`), стадії (`ScreenStage`), структура питання (`TestQuestion`), тесту (`TestDefinition`), каталогу (`TestCatalog`), знімку стану (`TrainerState`) і результатів (`ExamResults`). |
-| [`registry.ts`](src/trainer/registry.ts) | Метадані 12 предметів НМТ (`SUBJECT_META`, `SUBJECT_LIST`), нормалізація кириличних/латинських літер (`А–Д` ↔ `A–E`), парсинг і валідація JSON-тесту (`parseTestJson`), побудова каталогу (`createTestCatalog`), витяг із Vite glob (`extractTestsFromGlob`) та URL-завантажувач (`loadTestsFromUrls`). |
+| [`registry.ts`](src/trainer/registry.ts) | Метадані 12 предметів НМТ (`SUBJECT_META`, `SUBJECT_LIST`), нормалізація кириличних/латинських літер (`А–Д` ↔ `A–E`), парсинг і валідація JSON-тесту (`parseTestJson`), побудова каталогу (`createTestCatalog` із підтримкою `format: 'nmt-v1' | 'math-v2' | 'physics-v2' | 'auto'`), витяг із Vite glob (`extractTestsFromGlob`) та URL-завантажувач (`loadTestsFromUrls`). |
+| [`mathV2.ts`](src/trainer/mathV2.ts) | Детектор і парсер альтернативної схеми `math-v2` (масив або `{ format: "math-v2", tests: [...] }`), конвертер `$...$` / `$$...$$` / Markdown, підтримка `imgs`, `optImgs`, `matchRowImgs`, `imgExps` та відкритих завдань (`open`). |
+| [`physicsV2.ts`](src/trainer/physicsV2.ts) | Детектор і парсер альтернативної схеми `physics-v2` (масив або `{ format: "physics-v2", tests: [...] }`): 0-based `ans`, `matchRows`/`matchCols` як `{ k, t, img? }`, словник `matchAns`, `exp`, `kind: "info"`, pipe-таблиці й HTML-сутності. |
 | [`timer.ts`](src/trainer/timer.ts) | Незалежний зворотний таймер `CountdownTimer` (на `setInterval` із callback-ами тику та завершення) + форматувальники часу `formatHms` та `formatMs`. |
-| [`scoring.ts`](src/trainer/scoring.ts) | Перевірка відповідей усіх 6 типів (`evaluateQuestion`, включно з колізією колонок `match` та 0–3 б. за послідовність `isSequence`), підрахунок балів (`scoreTest`), переведення у приблизну шкалу НМТ 100–200 за порогами 15% (`estimateNmtScaleScore`) та форматування відповідей із текстом варіантів. |
+| [`scoring.ts`](src/trainer/scoring.ts) | Перевірка відповідей усіх 6 типів (`evaluateQuestion`, включно з колізією колонок `match`, 0–3 б. за послідовність `isSequence` та самоперевіркою `isOpen`), підрахунок балів (`scoreTest`), переведення у приблизну шкалу НМТ 100–200 за порогами 15% (`estimateNmtScaleScore`) та форматування відповідей із текстом варіантів. |
 | [`engine.ts`](src/trainer/engine.ts) | Головний контролер `NmtTrainerEngine`: машина станів екранів, керування таймерами блоку і перерви, чернетки vs збережені відповіді (`draftAnswers` / `savedAnswers`), закладки, розмір шрифту, активне питання й фіналізація блоків. |
 | [`index.ts`](src/trainer/index.ts) | Публічна точка входу модуля `/src/trainer/`. |
 
@@ -194,10 +196,14 @@ const engine = new NmtTrainerEngine(catalog, {
 Зібраний застосунок (`npm run build`) підтримує конфігурацію через query-параметри та надсилає подію `window.parent.postMessage({ type: 'nmt-trainer:complete', results }, '*')` після завершення тесту:
 
 - `?tests=/custom/test1.json,/custom/test2.json` — завантаження зовнішніх JSON-тестів;
+- `?format=math-v2` або `?format=physics-v2` — явний ідентифікатор схеми вхідних файлів (`nmt-v1`, `math-v2`, `physics-v2` або `auto`);
+- `?imgBase=https://example.com` — базовий URL для відносних шляхів до зображень у `math-v2` і `physics-v2`;
 - `?mode=single_subject` — режим (`single_subject` або `full_nmt`);
 - `?subject=math&testId=math-demo-2026` — попередній вибір предмета й варіанта;
 - `?screen=testing` — початковий екран (`login`, `rules`, `prestart`, `subject_selection`, `pre_test_rules`, `testing`);
 - `?name=Іван%20Франко&title=Мій%20Тренажер&hideRefs=1` — ПІБ, заголовок шапки та приховування довідників.
+
+*(У `<NmtTrainerRoot />` також можна передати пропси `format="math-v2"` / `format="physics-v2"`, `imageBaseUrl="..."` і `defaultDurationMinutes={60}`, або використати JSON-обгортку `{ "format": "physics-v2", "tests": [...] }`.)*
 
 ---
 

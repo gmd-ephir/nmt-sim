@@ -297,8 +297,9 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                       ? '#c61036'
                       : '#666';
 
-                const statusLabel =
-                  item.isCorrect === true
+                const statusLabel = item.question.isOpen
+                  ? `Відкрите завдання (самоперевірка, макс. ${item.maxPoints} б.)`
+                  : item.isCorrect === true
                     ? `Правильно (+${item.earnedPoints}/${item.maxPoints} б.)`
                     : item.isCorrect === false
                       ? `Неправильно / частково (${item.earnedPoints}/${item.maxPoints} б.)`
@@ -398,7 +399,9 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                             color: '#1e7e34',
                           }}
                         >
-                          Правильна відповідь:
+                          {item.question.isOpen
+                            ? 'Очікувана відповідь (самоперевірка):'
+                            : 'Правильна відповідь:'}
                         </div>
                         <MathHtml html={item.correctAnswerDisplay} />
                       </div>

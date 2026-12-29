@@ -548,6 +548,9 @@ export class NmtTrainerEngine {
 
   private normalizeBeforeSave(q: TestQuestion, draft: AnswerValue): AnswerValue {
     if (q.type === 'text' && typeof draft === 'string') {
+      if (q.isOpen) {
+        return draft.trim();
+      }
       const cleaned = draft.trim().replace(',', '.');
       const num = Number(cleaned);
       if (cleaned !== '' && !Number.isNaN(num)) {

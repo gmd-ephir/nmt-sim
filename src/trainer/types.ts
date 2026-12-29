@@ -61,6 +61,25 @@ export interface ClozeBlank {
 }
 
 /**
+ * Підтримувані схеми JSON-файлів тестів:
+ * - `'nmt-v1'`: стандартна схема `/data/test.schema.json` (один об'єкт тесту на файл);
+ * - `'math-v2'`: альтернативна схема математики (масив завдань `{ testId, kind, q, ... }` або обгортка `{ format: "math-v2", tests: [...] }`);
+ * - `'physics-v2'`: альтернативна схема фізики (масив завдань `{ testId, qid, kind, q, ... }` або обгортка `{ format: "physics-v2", tests: [...] }`);
+ * - `'auto'`: автоматичне розпізнавання схеми за структурою JSON.
+ */
+export type TestFormat = 'nmt-v1' | 'math-v2' | 'physics-v2' | 'auto';
+
+/** Налаштування розбору JSON-тестів при створенні каталогу. */
+export interface ParseTestOptions {
+  /** Явний ідентифікатор формату файлів (`'nmt-v1'`, `'math-v2'`, `'physics-v2'` або `'auto'`). */
+  format?: TestFormat;
+  /** Необов'язковий базовий URL для відносних шляхів до зображень (зокрема в `math-v2` і `physics-v2`). */
+  imageBaseUrl?: string;
+  /** Тривалість тесту у хвилинах за замовчуванням (для `math-v2` і `physics-v2`). */
+  durationMinutes?: number;
+}
+
+/**
  * Повна модель одного тестового завдання.
  */
 export interface TestQuestion {
@@ -80,6 +99,10 @@ export interface TestQuestion {
   pairs?: MatchPair[];
   /** Якщо `true`, у завданні типу `match` показується інструкція про встановлення послідовності. */
   isSequence?: boolean;
+  /** Якщо `true`, це відкрите завдання з розгорнутою відповіддю (для самоперевірки). */
+  isOpen?: boolean;
+  /** Очікувана відповідь для відкритих завдань (`isOpen: true`), показується на екрані результатів. */
+  openAnswer?: string;
   /** Режим роботи `triple_text`: `'checkboxes'` (3 із 7) або `'inputs'` (3 цифри 1–3). */
   tripleMode?: 'checkboxes' | 'inputs';
   /** Список ID підзавдань для `cloze` (заповнюється автоматично з `blanks`, якщо не задано). */
