@@ -1,0 +1,446 @@
+{
+  "$schema": "./test.schema.json",
+  "id": "spa-demo-2026",
+  "title": "Іспанська мова — Демонстраційний варіант НМТ-2026",
+  "subject": "spa",
+  "subjectName": "Іспанська мова",
+  "durationMinutes": 60,
+  "description": "Демонстраційний тест НМТ-2026 з іспанської мови (32 завдання).",
+  "questions": [
+    {
+      "id": "s1",
+      "num": 1,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>TAREA 1</b><br><br>Si quieres que tus alumnos se sientan implicados en un proyecto de aula, en vez de darles apuntes y un ejercicio, dales la autonomía para que escojan dónde y cómo obtener los conocimientos. Si les dejas afrontar el reto a su propio ritmo y en la secuencia que decidan, irán más allá de lo que pone el temario.</div>",
+      "opts": [
+        "Dormir bien para ser más efectivo",
+        "La fuerza de las palabras",
+        "Juegos de interior para realizar en un aula",
+        "La libertad para buscar su propio camino",
+        "Métodos eficaces para ampliar vocabulario",
+        "Para gozar de buena salud hay que moverse",
+        "Gimnasia para la mente",
+        "Cambios actuales en el mundo del trabajo"
+      ],
+      "пояснення": "Розбір завдання №1 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s2",
+      "num": 2,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">La necesidad de una buena oratoria no es exclusiva de ciertos grupos profesionales, sino que todas las personas deberían superar el miedo escénico y hablar bien en público. La capacidad de hablar de forma fluida permite al orador trasladar de manera eficiente el mensaje deseado y conseguir los objetivos que se ha planteado.</div>",
+      "opts": [
+        "Dormir bien para ser más efectivo",
+        "La fuerza de las palabras",
+        "Juegos de interior para realizar en un aula",
+        "La libertad para buscar su propio camino",
+        "Métodos eficaces para ampliar vocabulario",
+        "Para gozar de buena salud hay que moverse",
+        "Gimnasia para la mente",
+        "Cambios actuales en el mundo del trabajo"
+      ],
+      "пояснення": "Розбір завдання №2 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s3",
+      "num": 3,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">La actividad física, acompañada por una alimentación balanceada es vital para un cuerpo. Caminar, correr, andar en bicicleta, ir al gimnasio son las propuestas más elegidas. Pero, en los últimos años, el baile se convirtió en otra alternativa interesante que ayuda al organismo y también fortalece las relaciones sociales.</div>",
+      "opts": [
+        "Dormir bien para ser más efectivo",
+        "La fuerza de las palabras",
+        "Juegos de interior para realizar en un aula",
+        "La libertad para buscar su propio camino",
+        "Métodos eficaces para ampliar vocabulario",
+        "Para gozar de buena salud hay que moverse",
+        "Gimnasia para la mente",
+        "Cambios actuales en el mundo del trabajo"
+      ],
+      "пояснення": "Розбір завдання №3 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s4",
+      "num": 4,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">La falta de sueño hace que nuestra mente no funcione como debería. No podemos pensar con claridad, y esto puede resultar estresante si durante el día nos enfrentamos a exámenes o reuniones de trabajo que requieren gran cantidad de energía y en las que tenemos que dar el 100 %.</div>",
+      "opts": [
+        "Dormir bien para ser más efectivo",
+        "La fuerza de las palabras",
+        "Juegos de interior para realizar en un aula",
+        "La libertad para buscar su propio camino",
+        "Métodos eficaces para ampliar vocabulario",
+        "Para gozar de buena salud hay que moverse",
+        "Gimnasia para la mente",
+        "Cambios actuales en el mundo del trabajo"
+      ],
+      "пояснення": "Розбір завдання №4 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s5",
+      "num": 5,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">Suponer que el declive de la memoria forma parte inevitable del proceso de envejecimiento es un grave error. Los neuropsicólogos afirman que las dificultades de memoria asociadas a la edad tienen solución: la práctica regular de ejercicios de memoria mejora el funcionamiento de esta capacidad cognitiva.</div>",
+      "opts": [
+        "Dormir bien para ser más efectivo",
+        "La fuerza de las palabras",
+        "Juegos de interior para realizar en un aula",
+        "La libertad para buscar su propio camino",
+        "Métodos eficaces para ampliar vocabulario",
+        "Para gozar de buena salud hay que moverse",
+        "Gimnasia para la mente",
+        "Cambios actuales en el mundo del trabajo"
+      ],
+      "пояснення": "Розбір завдання №5 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s6",
+      "num": 6,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>TAREA 2<br>Yoga: la clave para una vida más saludable y plena</b><br><br>¿Has oído hablar del yoga? Su lugar de nacimiento es la India. Las pruebas arqueológicas más antiguas que respaldan la práctica del yoga datan del año 3000 a.C. Aunque comparte características con la gimnasia, la religión y la psicoterapia, el yoga constituye un sistema filosófico y práctico independiente.<br><br>¿Cuál es su objetivo? Eliminar las causas de la mala salud, reducir el peso, tonificar los músculos, controlar los nervios, aumentar la capacidad mental, agudizar los sentidos y ampliar nuestro horizonte intelectual. Diversas investigaciones señalan que el yoga puede contribuir a mejorar el bienestar general.<br><br>¿Qué diferencia hay entre los ejercicios del yoga y los ejercicios gimnásticos? El objetivo de las <i>asanas</i> (posturas) del yoga no es solo desarrollar los músculos desde la planta del pie hasta la coronilla, sino también normalizar las funciones del organismo y de la mente. Sus pilares principales son una respiración adecuada durante los ejercicios, técnicas de relajación y una dieta equilibrada.<br><br>Observa a un animal: nunca realizará un movimiento que no sea armónico. Todos sus gestos naturales son libres y graciosos, y eso es precisamente lo que busca el yoga. Aunque las posturas puedan parecer difíciles y complicadas, la práctica demuestra lo contrario. Eso sí, es importante saber elegir las más adecuadas para cada persona y practicarlas día tras día hasta acostumbrarse a ellas.<br><br>¿Cuál es el mejor momento del día para practicar yoga? Por la mañana, antes de desayunar, ya que es importante hacerlo con el estómago vacío. Otro detalle importante es la regularidad, pues los descuidos suelen llevar al sedentarismo.<br><br>Una de las primeras normas del yoga es dormir en una cama dura, con una tabla debajo del colchón. Jamás hay que saltar de la cama, aunque tengamos mucha prisa, porque eso puede producir un impacto en el sistema nervioso. Por el contrario, son convenientes los movimientos lentos, como los de un gato estirándose al sol. A continuación, lo ideal es tomar un vaso de agua tibia.<br><br>A todo esto se añaden recomendaciones de carácter nutricional y espiritual. Es importante comer con gusto y en un ambiente agradable: los alimentos que se consumen en un momento de cólera o nerviosismo pueden generar un estado tóxico en el organismo. De igual forma, comunicar noticias desagradables antes de comer puede afectar no solo la digestión, sino también el funcionamiento del organismo en general.<br><br>En España, el yoga ha crecido mucho en popularidad en las últimas décadas, integrándose en centros deportivos y culturales. Muchas personas lo practican para mejorar su calidad de vida y reducir el estrés diario.</div><br><b>¿Cuáles son los beneficios del yoga?</b>",
+      "opts": [
+        "Permite conseguir una unión perfecta entre el alma y el cuerpo.",
+        "Es una panacea para todos los males físicos o morales.",
+        "Permite conocer la historia de la India medieval.",
+        "Los ejercicios de yoga no requieren una dieta especial."
+      ],
+      "пояснення": "Розбір завдання №6 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s7",
+      "num": 7,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Yoga: la clave para una vida más saludable y plena</b><br><br>¿Has oído hablar del yoga? Su lugar de nacimiento es la India. Las pruebas arqueológicas más antiguas que respaldan la práctica del yoga datan del año 3000 a.C. Aunque comparte características con la gimnasia, la religión y la psicoterapia, el yoga constituye un sistema filosófico y práctico independiente.<br><br>¿Cuál es su objetivo? Eliminar las causas de la mala salud, reducir el peso, tonificar los músculos, controlar los nervios, aumentar la capacidad mental, agudizar los sentidos y ampliar nuestro horizonte intelectual. Diversas investigaciones señalan que el yoga puede contribuir a mejorar el bienestar general.<br><br>¿Qué diferencia hay entre los ejercicios del yoga y los ejercicios gimnásticos? El objetivo de las <i>asanas</i> (posturas) del yoga no es solo desarrollar los músculos desde la planta del pie hasta la coronilla, sino también normalizar las funciones del organismo y de la mente. Sus pilares principales son una respiración adecuada durante los ejercicios, técnicas de relajación y una dieta equilibrada.<br><br>Observa a un animal: nunca realizará un movimiento que no sea armónico. Todos sus gestos naturales son libres y graciosos, y eso es precisamente lo que busca el yoga. Aunque las posturas puedan parecer difíciles y complicadas, la práctica demuestra lo contrario. Eso sí, es importante saber elegir las más adecuadas para cada persona y practicarlas día tras día hasta acostumbrarse a ellas.<br><br>¿Cuál es el mejor momento del día para practicar yoga? Por la mañana, antes de desayunar, ya que es importante hacerlo con el estómago vacío. Otro detalle importante es la regularidad, pues los descuidos suelen llevar al sedentarismo.<br><br>Una de las primeras normas del yoga es dormir en una cama dura, con una tabla debajo del colchón. Jamás hay que saltar de la cama, aunque tengamos mucha prisa, porque eso puede producir un impacto en el sistema nervioso. Por el contrario, son convenientes los movimientos lentos, como los de un gato estirándose al sol. A continuación, lo ideal es tomar un vaso de agua tibia.<br><br>A todo esto se añaden recomendaciones de carácter nutricional y espiritual. Es importante comer con gusto y en un ambiente agradable: los alimentos que se consumen en un momento de cólera o nerviosismo pueden generar un estado tóxico en el organismo. De igual forma, comunicar noticias desagradables antes de comer puede afectar no solo la digestión, sino también el funcionamiento del organismo en general.<br><br>En España, el yoga ha crecido mucho en popularidad en las últimas décadas, integrándose en centros deportivos y culturales. Muchas personas lo practican para mejorar su calidad de vida y reducir el estrés diario.</div><br><b>Según el texto, ¿qué sucede si se olvida practicar el yoga con regularidad?</b>",
+      "opts": [
+        "La persona adelgaza lentamente.",
+        "La persona bebe menos líquidos.",
+        "La persona se alimenta mal.",
+        "La persona se mueve poco."
+      ],
+      "пояснення": "Розбір завдання №7 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s8",
+      "num": 8,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Yoga: la clave para una vida más saludable y plena</b><br><br>¿Has oído hablar del yoga? Su lugar de nacimiento es la India. Las pruebas arqueológicas más antiguas que respaldan la práctica del yoga datan del año 3000 a.C. Aunque comparte características con la gimnasia, la religión y la psicoterapia, el yoga constituye un sistema filosófico y práctico independiente.<br><br>¿Cuál es su objetivo? Eliminar las causas de la mala salud, reducir el peso, tonificar los músculos, controlar los nervios, aumentar la capacidad mental, agudizar los sentidos y ampliar nuestro horizonte intelectual. Diversas investigaciones señalan que el yoga puede contribuir a mejorar el bienestar general.<br><br>¿Qué diferencia hay entre los ejercicios del yoga y los ejercicios gimnásticos? El objetivo de las <i>asanas</i> (posturas) del yoga no es solo desarrollar los músculos desde la planta del pie hasta la coronilla, sino también normalizar las funciones del organismo y de la mente. Sus pilares principales son una respiración adecuada durante los ejercicios, técnicas de relajación y una dieta equilibrada.<br><br>Observa a un animal: nunca realizará un movimiento que no sea armónico. Todos sus gestos naturales son libres y graciosos, y eso es precisamente lo que busca el yoga. Aunque las posturas puedan parecer difíciles y complicadas, la práctica demuestra lo contrario. Eso sí, es importante saber elegir las más adecuadas para cada persona y practicarlas día tras día hasta acostumbrarse a ellas.<br><br>¿Cuál es el mejor momento del día para practicar yoga? Por la mañana, antes de desayunar, ya que es importante hacerlo con el estómago vacío. Otro detalle importante es la regularidad, pues los descuidos suelen llevar al sedentarismo.<br><br>Una de las primeras normas del yoga es dormir en una cama dura, con una tabla debajo del colchón. Jamás hay que saltar de la cama, aunque tengamos mucha prisa, porque eso puede producir un impacto en el sistema nervioso. Por el contrario, son convenientes los movimientos lentos, como los de un gato estirándose al sol. A continuación, lo ideal es tomar un vaso de agua tibia.<br><br>A todo esto se añaden recomendaciones de carácter nutricional y espiritual. Es importante comer con gusto y en un ambiente agradable: los alimentos que se consumen en un momento de cólera o nerviosismo pueden generar un estado tóxico en el organismo. De igual forma, comunicar noticias desagradables antes de comer puede afectar no solo la digestión, sino también el funcionamiento del organismo en general.<br><br>En España, el yoga ha crecido mucho en popularidad en las últimas décadas, integrándose en centros deportivos y culturales. Muchas personas lo practican para mejorar su calidad de vida y reducir el estrés diario.</div><br><b>¿En qué sentido se parece un buen practicante del yoga a un animal?</b>",
+      "opts": [
+        "Se alimenta de frutas y verduras.",
+        "Suele dormir mucho por la mañana.",
+        "Sus movimientos son suaves.",
+        "Su respiración es profunda y rápida."
+      ],
+      "пояснення": "Розбір завдання №8 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s9",
+      "num": 9,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Yoga: la clave para una vida más saludable y plena</b><br><br>¿Has oído hablar del yoga? Su lugar de nacimiento es la India. Las pruebas arqueológicas más antiguas que respaldan la práctica del yoga datan del año 3000 a.C. Aunque comparte características con la gimnasia, la religión y la psicoterapia, el yoga constituye un sistema filosófico y práctico independiente.<br><br>¿Cuál es su objetivo? Eliminar las causas de la mala salud, reducir el peso, tonificar los músculos, controlar los nervios, aumentar la capacidad mental, agudizar los sentidos y ampliar nuestro horizonte intelectual. Diversas investigaciones señalan que el yoga puede contribuir a mejorar el bienestar general.<br><br>¿Qué diferencia hay entre los ejercicios del yoga y los ejercicios gimnásticos? El objetivo de las <i>asanas</i> (posturas) del yoga no es solo desarrollar los músculos desde la planta del pie hasta la coronilla, sino también normalizar las funciones del organismo y de la mente. Sus pilares principales son una respiración adecuada durante los ejercicios, técnicas de relajación y una dieta equilibrada.<br><br>Observa a un animal: nunca realizará un movimiento que no sea armónico. Todos sus gestos naturales son libres y graciosos, y eso es precisamente lo que busca el yoga. Aunque las posturas puedan parecer difíciles y complicadas, la práctica demuestra lo contrario. Eso sí, es importante saber elegir las más adecuadas para cada persona y practicarlas día tras día hasta acostumbrarse a ellas.<br><br>¿Cuál es el mejor momento del día para practicar yoga? Por la mañana, antes de desayunar, ya que es importante hacerlo con el estómago vacío. Otro detalle importante es la regularidad, pues los descuidos suelen llevar al sedentarismo.<br><br>Una de las primeras normas del yoga es dormir en una cama dura, con una tabla debajo del colchón. Jamás hay que saltar de la cama, aunque tengamos mucha prisa, porque eso puede producir un impacto en el sistema nervioso. Por el contrario, son convenientes los movimientos lentos, como los de un gato estirándose al sol. A continuación, lo ideal es tomar un vaso de agua tibia.<br><br>A todo esto se añaden recomendaciones de carácter nutricional y espiritual. Es importante comer con gusto y en un ambiente agradable: los alimentos que se consumen en un momento de cólera o nerviosismo pueden generar un estado tóxico en el organismo. De igual forma, comunicar noticias desagradables antes de comer puede afectar no solo la digestión, sino también el funcionamiento del organismo en general.<br><br>En España, el yoga ha crecido mucho en popularidad en las últimas décadas, integrándose en centros deportivos y culturales. Muchas personas lo practican para mejorar su calidad de vida y reducir el estrés diario.</div><br><b>Según el texto, ¿cómo debemos levantarnos de la cama?</b>",
+      "opts": [
+        "Sin prisa.",
+        "Con el pie derecho.",
+        "Bruscamente.",
+        "Fatigosamente."
+      ],
+      "пояснення": "Розбір завдання №9 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s10",
+      "num": 10,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Yoga: la clave para una vida más saludable y plena</b><br><br>¿Has oído hablar del yoga? Su lugar de nacimiento es la India. Las pruebas arqueológicas más antiguas que respaldan la práctica del yoga datan del año 3000 a.C. Aunque comparte características con la gimnasia, la religión y la psicoterapia, el yoga constituye un sistema filosófico y práctico independiente.<br><br>¿Cuál es su objetivo? Eliminar las causas de la mala salud, reducir el peso, tonificar los músculos, controlar los nervios, aumentar la capacidad mental, agudizar los sentidos y ampliar nuestro horizonte intelectual. Diversas investigaciones señalan que el yoga puede contribuir a mejorar el bienestar general.<br><br>¿Qué diferencia hay entre los ejercicios del yoga y los ejercicios gimnásticos? El objetivo de las <i>asanas</i> (posturas) del yoga no es solo desarrollar los músculos desde la planta del pie hasta la coronilla, sino también normalizar las funciones del organismo y de la mente. Sus pilares principales son una respiración adecuada durante los ejercicios, técnicas de relajación y una dieta equilibrada.<br><br>Observa a un animal: nunca realizará un movimiento que no sea armónico. Todos sus gestos naturales son libres y graciosos, y eso es precisamente lo que busca el yoga. Aunque las posturas puedan parecer difíciles y complicadas, la práctica demuestra lo contrario. Eso sí, es importante saber elegir las más adecuadas para cada persona y practicarlas día tras día hasta acostumbrarse a ellas.<br><br>¿Cuál es el mejor momento del día para practicar yoga? Por la mañana, antes de desayunar, ya que es importante hacerlo con el estómago vacío. Otro detalle importante es la regularidad, pues los descuidos suelen llevar al sedentarismo.<br><br>Una de las primeras normas del yoga es dormir en una cama dura, con una tabla debajo del colchón. Jamás hay que saltar de la cama, aunque tengamos mucha prisa, porque eso puede producir un impacto en el sistema nervioso. Por el contrario, son convenientes los movimientos lentos, como los de un gato estirándose al sol. A continuación, lo ideal es tomar un vaso de agua tibia.<br><br>A todo esto se añaden recomendaciones de carácter nutricional y espiritual. Es importante comer con gusto y en un ambiente agradable: los alimentos que se consumen en un momento de cólera o nerviosismo pueden generar un estado tóxico en el organismo. De igual forma, comunicar noticias desagradables antes de comer puede afectar no solo la digestión, sino también el funcionamiento del organismo en general.<br><br>En España, el yoga ha crecido mucho en popularidad en las últimas décadas, integrándose en centros deportivos y culturales. Muchas personas lo practican para mejorar su calidad de vida y reducir el estrés diario.</div><br><b>¿Por qué es dañino ponerse nervioso cuando se come?</b>",
+      "opts": [
+        "Las vitaminas no se absorben adecuadamente.",
+        "La comida puede envenenar el cuerpo.",
+        "Cambia drásticamente el sentido del gusto.",
+        "Las grasas nos sientan mal."
+      ],
+      "пояснення": "Розбір завдання №10 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s11",
+      "num": 11,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>TAREA 3</b><br><br><b><i>Ojalá</i> (Madrid)</b><br>El restaurante <i>Ojalá</i> fue inaugurado en el año 2004 en la calle San Andrés. Prepara cocina mediterránea y ha organizado su carta en: tapas, verduras y ensaladas, arroces y pastas, pescados y carnes. Cuenta con un concepto arquitectónico bastante peculiar. El ambiente se asemeja a la playa, donde podrás disfrutar de la experiencia gastronómica tumbado sobre el suelo cubierto de arena o encima de unos cojines.</div>",
+      "opts": [
+        "Se encuentra en un edificio alto.",
+        "Se puede escuchar buena música de diferentes estilos.",
+        "Tiene una carta pequeña, que hace que sea más fácil elegir.",
+        "Comer tapas en la terraza y observar obras de arte al mismo tiempo.",
+        "Todos los comensales de la mesa deberán tomar el mismo menú.",
+        "Aquí puedo pasar un rato divertido y diferente junto a mis hijos.",
+        "Es un establecimiento pequeño con ambiente familiar.",
+        "Se destaca por su decoración muy original."
+      ],
+      "пояснення": "Розбір завдання №11 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s12",
+      "num": 12,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b><i>Vertical</i> (Valencia)</b><br>Este restaurante está en el último piso de Ático Hotel, en una de las zonas más nuevas de la capital valenciana. Presume del mejor panorama de la Ciudad de las Artes y las Ciencias. Es un lugar donde la elegancia y el buen gusto se reúnen con la calidad en un ambiente insuperable. Para asegurar una mesa junto al ventanal, es necesario reservarla con antelación.</div>",
+      "opts": [
+        "Se encuentra en un edificio alto.",
+        "Se puede escuchar buena música de diferentes estilos.",
+        "Tiene una carta pequeña, que hace que sea más fácil elegir.",
+        "Comer tapas en la terraza y observar obras de arte al mismo tiempo.",
+        "Todos los comensales de la mesa deberán tomar el mismo menú.",
+        "Aquí puedo pasar un rato divertido y diferente junto a mis hijos.",
+        "Es un establecimiento pequeño con ambiente familiar.",
+        "Se destaca por su decoración muy original."
+      ],
+      "пояснення": "Розбір завдання №12 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s13",
+      "num": 13,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b><i>NÜA</i> (Barcelona)</b><br>La tecnología es la parte esencial de este ʻrestaurante inteligenteʼ y permite disfrutar de un menú rico sobre mesas interactivas (grandes pantallas táctiles), donde los comensales pueden realizar su pedido, pagar la cuenta, jugar a videojuegos, ver vídeos, pintar… Un concepto totalmente innovador en el que la tecnología y la gastronomía se unen para ofrecer una experiencia multisensorial y divertida a los clientes de diferentes edades.</div>",
+      "opts": [
+        "Se encuentra en un edificio alto.",
+        "Se puede escuchar buena música de diferentes estilos.",
+        "Tiene una carta pequeña, que hace que sea más fácil elegir.",
+        "Comer tapas en la terraza y observar obras de arte al mismo tiempo.",
+        "Todos los comensales de la mesa deberán tomar el mismo menú.",
+        "Aquí puedo pasar un rato divertido y diferente junto a mis hijos.",
+        "Es un establecimiento pequeño con ambiente familiar.",
+        "Se destaca por su decoración muy original."
+      ],
+      "пояснення": "Розбір завдання №13 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s14",
+      "num": 14,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b><i>Limbo</i> (Madrid)</b><br>Está situado en la calle San Mateo en el barrio de Malasaña. Tiene dos zonas: la cervecería y el restaurante. La oferta de comida en <i>Limbo</i> es bastante reducida: tres platos principales, tres guarniciones, tres entrantes y tres postres. Lo más recomendable son el pollo asado al carbón, salmorejo de tomate y el chocolate blanco con gelatina de mango. El precio del menú es de 50 € para dos personas.</div>",
+      "opts": [
+        "Se encuentra en un edificio alto.",
+        "Se puede escuchar buena música de diferentes estilos.",
+        "Tiene una carta pequeña, que hace que sea más fácil elegir.",
+        "Comer tapas en la terraza y observar obras de arte al mismo tiempo.",
+        "Todos los comensales de la mesa deberán tomar el mismo menú.",
+        "Aquí puedo pasar un rato divertido y diferente junto a mis hijos.",
+        "Es un establecimiento pequeño con ambiente familiar.",
+        "Se destaca por su decoración muy original."
+      ],
+      "пояснення": "Розбір завдання №14 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s15",
+      "num": 15,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b><i>Abuela María</i> (Cádiz)</b><br>Los amantes del queso tienen su rincón en Cádiz. Se trata de <i>Abuela María</i>, una parada gastronómica frecuentada por turistas, donde se puede degustar más de una veintena de tapas cuyo ingrediente principal es el queso. Está a dos pasos de la Plaza de Mina donde nació el famoso compositor Manuel de Falla. La terraza del restaurante también se usa como improvisada sala de exposiciones de escultura y pintura.</div>",
+      "opts": [
+        "Se encuentra en un edificio alto.",
+        "Se puede escuchar buena música de diferentes estilos.",
+        "Tiene una carta pequeña, que hace que sea más fácil elegir.",
+        "Comer tapas en la terraza y observar obras de arte al mismo tiempo.",
+        "Todos los comensales de la mesa deberán tomar el mismo menú.",
+        "Aquí puedo pasar un rato divertido y diferente junto a mis hijos.",
+        "Es un establecimiento pequeño con ambiente familiar.",
+        "Se destaca por su decoración muy original."
+      ],
+      "пояснення": "Розбір завдання №15 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s16",
+      "num": 16,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b><i>Betelu</i> (Madrid)</b><br>Este restaurante abrió sus puertas en 1987. Su comedor, pequeño pero acogedor, es regentado por un matrimonio que se esfuerza por atender a sus clientes con toda amabilidad. Si decide comer en <i>Betelu</i>, no olvide pedir de postre la leche frita o la tarta de queso casera. Tenga en cuenta que, si no ha reservado mesa con anterioridad, puede encontrarse con el comedor lleno.</div>",
+      "opts": [
+        "Se encuentra en un edificio alto.",
+        "Se puede escuchar buena música de diferentes estilos.",
+        "Tiene una carta pequeña, que hace que sea más fácil elegir.",
+        "Comer tapas en la terraza y observar obras de arte al mismo tiempo.",
+        "Todos los comensales de la mesa deberán tomar el mismo menú.",
+        "Aquí puedo pasar un rato divertido y diferente junto a mis hijos.",
+        "Es un establecimiento pequeño con ambiente familiar.",
+        "Se destaca por su decoración muy original."
+      ],
+      "пояснення": "Розбір завдання №16 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s17",
+      "num": "17-22",
+      "type": "cloze",
+      "subIds": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>TAREA 4<br>Algunos consejos para organizar tu jornada de trabajo desde casa</b></div>Para mantener un equilibrio entre tus horas de trabajo y tu vida personal, créate una rutina de horarios como si <b>(17) <select class=\"cloze-select\" id=\"sel-s17\" onchange=\"window.checkCloze('s17', ['s17','s18','s19','s20','s21','s22'])\"><option value=\"\" disabled selected></option><option value=\"A\">estimulan la concentración</option><option value=\"B\">han dejado de ser suficientes</option><option value=\"C\">hay que dividir correctamente los espacios</option><option value=\"D\">aprovecha las posibilidades de la tecnología</option><option value=\"E\">te muevas tanto</option><option value=\"F\">se tratara del horario de oficina</option><option value=\"G\">estés cómodamente sentado en el suelo</option><option value=\"H\">hay que dejar de lado la comodidad</option></select></b> con sus horas de comienzo y finalización, hora de comida, etc.<br><br>El lugar donde se va a realizar el teletrabajo es muy importante. Debemos ser conscientes de que <b>(18) <select class=\"cloze-select\" id=\"sel-s18\" onchange=\"window.checkCloze('s17', ['s17','s18','s19','s20','s21','s22'])\"><option value=\"\" disabled selected></option><option value=\"A\">estimulan la concentración</option><option value=\"B\">han dejado de ser suficientes</option><option value=\"C\">hay que dividir correctamente los espacios</option><option value=\"D\">aprovecha las posibilidades de la tecnología</option><option value=\"E\">te muevas tanto</option><option value=\"F\">se tratara del horario de oficina</option><option value=\"G\">estés cómodamente sentado en el suelo</option><option value=\"H\">hay que dejar de lado la comodidad</option></select></b>. No podemos mezclar las áreas de descanso y relajación con las de trabajo.<br><br>El espacio ideal es uno con buena luz, temperatura agradable y poco ruido. Además, no <b>(19) <select class=\"cloze-select\" id=\"sel-s19\" onchange=\"window.checkCloze('s17', ['s17','s18','s19','s20','s21','s22'])\"><option value=\"\" disabled selected></option><option value=\"A\">estimulan la concentración</option><option value=\"B\">han dejado de ser suficientes</option><option value=\"C\">hay que dividir correctamente los espacios</option><option value=\"D\">aprovecha las posibilidades de la tecnología</option><option value=\"E\">te muevas tanto</option><option value=\"F\">se tratara del horario de oficina</option><option value=\"G\">estés cómodamente sentado en el suelo</option><option value=\"H\">hay que dejar de lado la comodidad</option></select></b>: una silla adecuada y un escritorio son objetos simples, pero que traen resultados beneficiosos.<br><br>En cuanto al contacto con los compañeros, <b>(20) <select class=\"cloze-select\" id=\"sel-s20\" onchange=\"window.checkCloze('s17', ['s17','s18','s19','s20','s21','s22'])\"><option value=\"\" disabled selected></option><option value=\"A\">estimulan la concentración</option><option value=\"B\">han dejado de ser suficientes</option><option value=\"C\">hay que dividir correctamente los espacios</option><option value=\"D\">aprovecha las posibilidades de la tecnología</option><option value=\"E\">te muevas tanto</option><option value=\"F\">se tratara del horario de oficina</option><option value=\"G\">estés cómodamente sentado en el suelo</option><option value=\"H\">hay que dejar de lado la comodidad</option></select></b> utilizando Webex, Zoom u otras herramientas de comunicación digital.<br><br>Muchos científicos ven con buenos ojos el hecho de escuchar música mientras realizas alguna tarea intelectual, pero no todos los géneros musicales están recomendados para trabajar. Debemos optar por estilos musicales que <b>(21) <select class=\"cloze-select\" id=\"sel-s21\" onchange=\"window.checkCloze('s17', ['s17','s18','s19','s20','s21','s22'])\"><option value=\"\" disabled selected></option><option value=\"A\">estimulan la concentración</option><option value=\"B\">han dejado de ser suficientes</option><option value=\"C\">hay que dividir correctamente los espacios</option><option value=\"D\">aprovecha las posibilidades de la tecnología</option><option value=\"E\">te muevas tanto</option><option value=\"F\">se tratara del horario de oficina</option><option value=\"G\">estés cómodamente sentado en el suelo</option><option value=\"H\">hay que dejar de lado la comodidad</option></select></b> y elevan la energía.<br><br>Haz ejercicio. El sedentarismo tiene varios efectos negativos sobre nuestra salud, por lo que es importante que <b>(22) <select class=\"cloze-select\" id=\"sel-s22\" onchange=\"window.checkCloze('s17', ['s17','s18','s19','s20','s21','s22'])\"><option value=\"\" disabled selected></option><option value=\"A\">estimulan la concentración</option><option value=\"B\">han dejado de ser suficientes</option><option value=\"C\">hay que dividir correctamente los espacios</option><option value=\"D\">aprovecha las posibilidades de la tecnología</option><option value=\"E\">te muevas tanto</option><option value=\"F\">se tratara del horario de oficina</option><option value=\"G\">estés cómodamente sentado en el suelo</option><option value=\"H\">hay que dejar de lado la comodidad</option></select></b> como sea posible.",
+      "пояснення": "Розбір завдання №17-22 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s23",
+      "num": "23-27",
+      "type": "cloze",
+      "subIds": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>TAREA 5</b></div>La cola es una parte muy importante del cuerpo del gato. Cuando salta, por ejemplo, la mueve para dirigir el salto en una <b>(23) <select class=\"cloze-select\" id=\"sel-s23\" onchange=\"window.checkCloze('s23', ['s23','s24','s25','s26','s27'])\"><option value=\"\" disabled selected></option><option value=\"A\">determinada</option><option value=\"B\">confirmada</option><option value=\"C\">ejecutada</option><option value=\"D\">destacada</option></select></b> dirección. También la cola <b>(24) <select class=\"cloze-select\" id=\"sel-s24\" onchange=\"window.checkCloze('s23', ['s23','s24','s25','s26','s27'])\"><option value=\"\" disabled selected></option><option value=\"A\">escoge</option><option value=\"B\">valora</option><option value=\"C\">cumple</option><option value=\"D\">extrae</option></select></b> una importante función comunicativa a través de distintas posiciones y movimientos. El gato la levanta y la pone recta para saludar, la mueve de un <b>(25) <select class=\"cloze-select\" id=\"sel-s25\" onchange=\"window.checkCloze('s23', ['s23','s24','s25','s26','s27'])\"><option value=\"\" disabled selected></option><option value=\"A\">puesto</option><option value=\"B\">término</option><option value=\"C\">local</option><option value=\"D\">lado</option></select></b> a otro con rapidez cuando está irritado y suavemente cuando se encuentra en un <b>(26) <select class=\"cloze-select\" id=\"sel-s26\" onchange=\"window.checkCloze('s23', ['s23','s24','s25','s26','s27'])\"><option value=\"\" disabled selected></option><option value=\"A\">espacio</option><option value=\"B\">objetivo</option><option value=\"C\">estado</option><option value=\"D\">foro</option></select></b> tranquilo y pensativo. Pero esta es solo una parte del <b>(27) <select class=\"cloze-select\" id=\"sel-s27\" onchange=\"window.checkCloze('s23', ['s23','s24','s25','s26','s27'])\"><option value=\"\" disabled selected></option><option value=\"A\">hueso</option><option value=\"B\">gesto</option><option value=\"C\">pasaje</option><option value=\"D\">lenguaje</option></select></b> corporal del gato, que abarca muchos otros movimientos realizados con las orejas y los bigotes, entre otros.",
+      "пояснення": "Розбір завдання №23-27 з предмета «Іспанська мова»."
+    },
+    {
+      "id": "s28",
+      "num": "28-32",
+      "type": "cloze",
+      "subIds": [
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>TAREA 6</b></div>Estoy a dieta desde hace dos semanas, pero sigo <b>(28) <select class=\"cloze-select\" id=\"sel-s28\" onchange=\"window.checkCloze('s28', ['s28','s29','s30','s31','s32'])\"><option value=\"\" disabled selected></option><option value=\"A\">de</option><option value=\"B\">en</option><option value=\"C\">a</option><option value=\"D\">sin</option></select></b> perder ni un kilo.<br>Chicos, ¿<b>(29) <select class=\"cloze-select\" id=\"sel-s29\" onchange=\"window.checkCloze('s28', ['s28','s29','s30','s31','s32'])\"><option value=\"\" disabled selected></option><option value=\"A\">algunos</option><option value=\"B\">alguno</option><option value=\"C\">alguien</option><option value=\"D\">algún</option></select></b> de vosotros puede explicármelo?<br>Si continuamos trabajando a este ritmo, no llegaremos <b>(30) <select class=\"cloze-select\" id=\"sel-s30\" onchange=\"window.checkCloze('s28', ['s28','s29','s30','s31','s32'])\"><option value=\"\" disabled selected></option><option value=\"A\">a</option><option value=\"B\">de</option><option value=\"C\">en</option><option value=\"D\">por</option></select></b> terminarlo a tiempo.<br>Estamos muy contentas de que <b>(31) <select class=\"cloze-select\" id=\"sel-s31\" onchange=\"window.checkCloze('s28', ['s28','s29','s30','s31','s32'])\"><option value=\"\" disabled selected></option><option value=\"A\">estás</option><option value=\"B\">has estado</option><option value=\"C\">estés</option><option value=\"D\">estarás</option></select></b> aquí con nosotras.<br>¡Hasta pronto, amigos, y que no os <b>(32) <select class=\"cloze-select\" id=\"sel-s32\" onchange=\"window.checkCloze('s28', ['s28','s29','s30','s31','s32'])\"><option value=\"\" disabled selected></option><option value=\"A\">olvidad</option><option value=\"B\">olvidéis</option><option value=\"C\">olvidáis</option><option value=\"D\">olvidaréis</option></select></b> de telefonearnos!",
+      "пояснення": "Розбір завдання №28-32 з предмета «Іспанська мова»."
+    }
+  ]
+}

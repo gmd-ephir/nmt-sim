@@ -1,0 +1,4 @@
+/* Точка входу стилів застосунку: Tailwind CSS, математичні стилі KaTeX та точна таблиця стилів тренажера НМТ. */
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "./web/styles/nmt.css";

@@ -1,0 +1,31 @@
+# Залежності та артефакти збірки
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+server.js
+
+# Системні та тимчасові файли
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# Локфайли
+bun.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Службові метадані платформи та завантажені копії вкладень
+.aistudio/
+public/assets/aistudio/
+
+# Бінарні PDF-довідники (щоб не засмічувати текстовий контекст LLM; їхня документація залишається у data/dodmats/README.md)
+data/dodmats/*.pdf
+
+# Згенеровані бандли Repomix
+repomix-output*

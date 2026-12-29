@@ -1,0 +1,446 @@
+{
+  "$schema": "./test.schema.json",
+  "id": "ger-demo-2026",
+  "title": "Німецька мова — Демонстраційний варіант НМТ-2026",
+  "subject": "ger",
+  "subjectName": "Німецька мова",
+  "durationMinutes": 60,
+  "description": "Демонстраційний тест НМТ-2026 з німецької мови (32 завдання).",
+  "questions": [
+    {
+      "id": "ger1",
+      "num": 1,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Aufgabe 1</b><br><br>Seit 2015 ist es eine jährliche Tradition: Ab dem 1. August, dem Schweizer Nationalfeiertag, hängt die größte Schweizer Fahne der Welt am Säntis. Das ist ein 2502 Meter hoher Berg in der Ostschweiz. Aber es gehört auch schon fast zur Tradition, dass die 80 mal 80 Meter große und 700 Kilogramm schwere Fahne kaputtgeht. Bis jetzt ist das nur im Jahr 2015 nicht passiert: 2016 und 2017 war sie schon am 1. August gerissen. Auch bei der ersten Aktion dieser Art vor zehn Jahren war sie gerissen. 2018 ist die Fahne am 2. August kaputtgegangen – wegen schlechten Wetters und starker Winde. Jedes Jahr reparieren Spezialisten sie, damit sie am nächsten Nationalfeiertag wieder hängen kann. Auch dieses Jahr stellt sich bei ihrer zeremoniellen Präsentation wahrscheinlich jeder die Frage: Bleibt sie wenigstens diesmal ganz?</div>",
+      "opts": [
+        "Schweizer Fernsehen wird teurer",
+        "Alpen ohne Eis?",
+        "Seit vielen Jahren pünktlich",
+        "Wessen Fahne ist am größten?",
+        "Fahr Rad in den Alpen!",
+        "Kein Schweizer Fernsehen im Ausland",
+        "Geht sie diesmal nicht kaputt?",
+        "Fahrrad statt Auto in den Alpen"
+      ],
+      "пояснення": "Розбір завдання №1 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger2",
+      "num": 2,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">Ab dem 3. Juni ist das Schweizer Fernsehen außerhalb der Schweiz fast nicht mehr zu empfangen, denn die Schweizerische Radio- und Fernsehgesellschaft (SRF) muss sparen. Deshalb sendet sie ihre Programme nicht mehr über Antenne und auch nicht mehr in ausländische Kabelnetze. Eine spezielle Karte macht zwar den Empfang über Satellit möglich, aber die bekommen nur Schweizer. Auch viele Deutsche finden das nicht gut: Speziell in der Grenzregion hat das Schweizer Fernsehen viele Fans.</div>",
+      "opts": [
+        "Schweizer Fernsehen wird teurer",
+        "Alpen ohne Eis?",
+        "Seit vielen Jahren pünktlich",
+        "Wessen Fahne ist am größten?",
+        "Fahr Rad in den Alpen!",
+        "Kein Schweizer Fernsehen im Ausland",
+        "Geht sie diesmal nicht kaputt?",
+        "Fahrrad statt Auto in den Alpen"
+      ],
+      "пояснення": "Розбір завдання №2 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger3",
+      "num": 3,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">Wie die Schweizer Bahnhofsuhr sehen heute Uhren an Bahnhöfen in ganz Europa aus. Jetzt wird das legendäre Design 75 Jahre alt. Das Besondere an der Uhr: Der Sekundenzeiger braucht für eine Runde 58,5 Sekunden, trotzdem gehen die Uhren richtig. Denn bei der Zwölf bleibt der Zeiger 1,5 Sekunden lang stehen. Dann geht der Minutenzeiger um eine Minute nach vorne. Und auch die Sekunden bewegen sich weiter. Mit dem System wollte der Ingenieur Hans Hilfiker die Züge 1944 pünktlicher machen. Sie sollen immer zur vollen Minute wegfahren – durch die Pause ist das einfacher. Das Design der Uhr ist heute auf der ganzen Welt populär. Auch Apple hat es von 2012 bis 2013 auf dem iPhone benutzt.</div>",
+      "opts": [
+        "Schweizer Fernsehen wird teurer",
+        "Alpen ohne Eis?",
+        "Seit vielen Jahren pünktlich",
+        "Wessen Fahne ist am größten?",
+        "Fahr Rad in den Alpen!",
+        "Kein Schweizer Fernsehen im Ausland",
+        "Geht sie diesmal nicht kaputt?",
+        "Fahrrad statt Auto in den Alpen"
+      ],
+      "пояснення": "Розбір завдання №3 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger4",
+      "num": 4,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">Das ist der Wunsch von vielen Hobby-Radfahrern, sich einmal wie ein Fahrradprofi zu fühlen. In der Schweiz macht die Aktion <i>Ride the Alps</i> das ab Mai möglich. An speziellen Tagen dürfen Autos nicht mehr über bestimmte Gebirgspässe fahren. Diese Pässe sind dann exklusiv für Fahrräder reserviert. Für Amateure ist dieses Angebot sehr attraktiv. Ohne Autos ist es nämlich nicht mehr so gefährlich, in den Bergen Fahrrad zu fahren. Im letzten Jahr hat die Aktion zum ersten Mal stattgefunden. Von Ende Mai bis Ende September waren zehn Gebirgspässe einen Tag lang nur für Radfahrer offen. Bis zu 2000 Fahrrad-Fans haben daran teilgenommen.</div>",
+      "opts": [
+        "Schweizer Fernsehen wird teurer",
+        "Alpen ohne Eis?",
+        "Seit vielen Jahren pünktlich",
+        "Wessen Fahne ist am größten?",
+        "Fahr Rad in den Alpen!",
+        "Kein Schweizer Fernsehen im Ausland",
+        "Geht sie diesmal nicht kaputt?",
+        "Fahrrad statt Auto in den Alpen"
+      ],
+      "пояснення": "Розбір завдання №4 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger5",
+      "num": 5,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\">Schweizer Forscher prognostizieren in 80 Jahren für die Alpen fast das komplette Ende der Gletscher. Es gibt für sie zwei Szenarien: Im ersten steigt die Emission von Treibhausgasen nur noch wenige Jahre lang und wird danach viel niedriger. Dann kommt es bis 2100 zu einem Schmelzen von “nur” circa 67 Prozent des Eises. Stoppt man die globale Erwärmung aber nicht, sind am Ende des Jahrhunderts mehr als 90 Prozent der Eismasse weg. Aber egal ob die Entwicklung der Emissionen von Treibhausgasen positiv oder negativ ist: Die Alpengletscher verlieren bis 2050 auf jeden Fall circa 50 Prozent ihrer Masse. Für das Ökosystem und für den Tourismus in der Region ist das eine Katastrophe. Die Diagnose für die ganze Welt ist nicht anders.</div>",
+      "opts": [
+        "Schweizer Fernsehen wird teurer",
+        "Alpen ohne Eis?",
+        "Seit vielen Jahren pünktlich",
+        "Wessen Fahne ist am größten?",
+        "Fahr Rad in den Alpen!",
+        "Kein Schweizer Fernsehen im Ausland",
+        "Geht sie diesmal nicht kaputt?",
+        "Fahrrad statt Auto in den Alpen"
+      ],
+      "пояснення": "Розбір завдання №5 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger6",
+      "num": 6,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Aufgabe 2<br>Kleines grünes Männchen</b><br><br>In anderen Ländern gibt es bis heute das Klischee: Deutsche warten auch um drei Uhr morgens in einer komplett leeren Straße an einer roten Ampel. Auch dann, wenn sie zu Fuß gehen. Das Klischee stimmt: Deutsche Fußgänger und Autofahrer halten sich an Ampeln – von den Alpen bis zur Nordsee und von Nordrhein- Westfalen bis nach Sachsen. Dort im Osten hat man zu den Ampeln sowieso eine sehr spezielle (und emotionale!) Beziehung.<br><br>Im Medizinischen Dienst des Verkehrswesens der Deutschen Demokratischen Republik (DDR) hat mehr als 30 Jahre lang ein Verkehrspsychologe mit dem Namen Karl Peglau gearbeitet. Am 13. Oktober 1961 hat er in Ostberlin seine Vorschläge für neue Ampelsymbole vorgestellt. Eines davon war ein sehr spezifisches Piktogramm für Fußgänger: das Ost-Ampelmännchen. Es ist ein bisschen dick, hat eine lustige Nase und trägt einen Hut. Die meisten assoziieren sofort das Wort <i>niedlich</i> mit dem kleinen Mann. Peglau weiß als Psychologe genau, warum er dieses Design gewählt hat: Wir vertrauen den Menschen schneller, die uns sympathisch sind.<br><br>Außerdem bekommt das Signal durch den Hut und den etwas dickeren Körper mehr Fläche. Es ist also besser zu sehen. Und das Design ist dynamisch: Das rote Ost-Ampelmännchen hat seine Arme oben. So zeigt es klar: Stopp, nicht weitergehen! Und das grüne Ost- Ampelmännchen geht mit ziemlich viel Schwung über die Straße. Auch Experten sagen: Peglaus Design ist sehr effektiv.<br><br>Trotzdem: Nach dem Ende der DDR sollte es weg. Die Politik war der Meinung, dass sein statischer Kollege aus dem Westen den Job in ganz Deutschland machen soll. Das aber war für viele Ostdeutsche ein Affront. Sie wollten ihr niedliches Ampelmännchen behalten. Karl Peglau und ein “Komitee zur Rettung der Ampelmännchen” haben protestiert. Mit Erfolg. Das Ost-Ampelmännchen hat offiziell seinen Platz in dem Dokument “Richtlinien für Lichtsignalanlagen” bekommen. Und nicht nur dort: Es ist bei Deutschen und auch bei vielen ausländischen Touristen Kult. Besucher fotografieren die Ampelmännchen gern. Und als Souvenir reisen die Männchen auf Postkarten, T-Shirts oder Tassen um die ganze Welt.</div><b>Welche Aussage ist dem Text zufolge richtig?</b>",
+      "opts": [
+        "Deutsche halten sich streng an Verkehrsregeln, genauso wie andere EU-Bürger.",
+        "Deutsche bemühen sich, in der Nachtzeit nicht unterwegs zu sein.",
+        "Laut Statistik sind Ostdeutsche im Straßenverkehr disziplinierter als Westdeutsche.",
+        "Ostdeutsche mögen ihre Fußgängerampeln viel mehr als Westdeutsche."
+      ],
+      "пояснення": "Розбір завдання №6 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger7",
+      "num": 7,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Kleines grünes Männchen</b><br><br>In anderen Ländern gibt es bis heute das Klischee: Deutsche warten auch um drei Uhr morgens in einer komplett leeren Straße an einer roten Ampel. Auch dann, wenn sie zu Fuß gehen. Das Klischee stimmt: Deutsche Fußgänger und Autofahrer halten sich an Ampeln – von den Alpen bis zur Nordsee und von Nordrhein- Westfalen bis nach Sachsen. Dort im Osten hat man zu den Ampeln sowieso eine sehr spezielle (und emotionale!) Beziehung.<br><br>Im Medizinischen Dienst des Verkehrswesens der Deutschen Demokratischen Republik (DDR) hat mehr als 30 Jahre lang ein Verkehrspsychologe mit dem Namen Karl Peglau gearbeitet. Am 13. Oktober 1961 hat er in Ostberlin seine Vorschläge für neue Ampelsymbole vorgestellt. Eines davon war ein sehr spezifisches Piktogramm für Fußgänger: das Ost-Ampelmännchen. Es ist ein bisschen dick, hat eine lustige Nase und trägt einen Hut. Die meisten assoziieren sofort das Wort <i>niedlich</i> mit dem kleinen Mann. Peglau weiß als Psychologe genau, warum er dieses Design gewählt hat: Wir vertrauen den Menschen schneller, die uns sympathisch sind.<br><br>Außerdem bekommt das Signal durch den Hut und den etwas dickeren Körper mehr Fläche. Es ist also besser zu sehen. Und das Design ist dynamisch: Das rote Ost-Ampelmännchen hat seine Arme oben. So zeigt es klar: Stopp, nicht weitergehen! Und das grüne Ost- Ampelmännchen geht mit ziemlich viel Schwung über die Straße. Auch Experten sagen: Peglaus Design ist sehr effektiv.<br><br>Trotzdem: Nach dem Ende der DDR sollte es weg. Die Politik war der Meinung, dass sein statischer Kollege aus dem Westen den Job in ganz Deutschland machen soll. Das aber war für viele Ostdeutsche ein Affront. Sie wollten ihr niedliches Ampelmännchen behalten. Karl Peglau und ein “Komitee zur Rettung der Ampelmännchen” haben protestiert. Mit Erfolg. Das Ost-Ampelmännchen hat offiziell seinen Platz in dem Dokument “Richtlinien für Lichtsignalanlagen” bekommen. Und nicht nur dort: Es ist bei Deutschen und auch bei vielen ausländischen Touristen Kult. Besucher fotografieren die Ampelmännchen gern. Und als Souvenir reisen die Männchen auf Postkarten, T-Shirts oder Tassen um die ganze Welt.</div><b>Was Besonderes hat Karl Peglau als Verkehrspsychologe für sein Land gemacht?</b>",
+      "opts": [
+        "Er hat psychologische Hilfe für Verkehrsteilnehmer eingeführt.",
+        "Er hat wichtige Änderungen von Verkehrsregeln initiiert.",
+        "Er hat Bildzeichen für Straßenampeln in Ostdeutschland entworfen.",
+        "Er hat ein neues Design für die Form der Straßenampeln entwickelt."
+      ],
+      "пояснення": "Розбір завдання №7 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger8",
+      "num": 8,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Kleines grünes Männchen</b><br><br>In anderen Ländern gibt es bis heute das Klischee: Deutsche warten auch um drei Uhr morgens in einer komplett leeren Straße an einer roten Ampel. Auch dann, wenn sie zu Fuß gehen. Das Klischee stimmt: Deutsche Fußgänger und Autofahrer halten sich an Ampeln – von den Alpen bis zur Nordsee und von Nordrhein- Westfalen bis nach Sachsen. Dort im Osten hat man zu den Ampeln sowieso eine sehr spezielle (und emotionale!) Beziehung.<br><br>Im Medizinischen Dienst des Verkehrswesens der Deutschen Demokratischen Republik (DDR) hat mehr als 30 Jahre lang ein Verkehrspsychologe mit dem Namen Karl Peglau gearbeitet. Am 13. Oktober 1961 hat er in Ostberlin seine Vorschläge für neue Ampelsymbole vorgestellt. Eines davon war ein sehr spezifisches Piktogramm für Fußgänger: das Ost-Ampelmännchen. Es ist ein bisschen dick, hat eine lustige Nase und trägt einen Hut. Die meisten assoziieren sofort das Wort <i>niedlich</i> mit dem kleinen Mann. Peglau weiß als Psychologe genau, warum er dieses Design gewählt hat: Wir vertrauen den Menschen schneller, die uns sympathisch sind.<br><br>Außerdem bekommt das Signal durch den Hut und den etwas dickeren Körper mehr Fläche. Es ist also besser zu sehen. Und das Design ist dynamisch: Das rote Ost-Ampelmännchen hat seine Arme oben. So zeigt es klar: Stopp, nicht weitergehen! Und das grüne Ost- Ampelmännchen geht mit ziemlich viel Schwung über die Straße. Auch Experten sagen: Peglaus Design ist sehr effektiv.<br><br>Trotzdem: Nach dem Ende der DDR sollte es weg. Die Politik war der Meinung, dass sein statischer Kollege aus dem Westen den Job in ganz Deutschland machen soll. Das aber war für viele Ostdeutsche ein Affront. Sie wollten ihr niedliches Ampelmännchen behalten. Karl Peglau und ein “Komitee zur Rettung der Ampelmännchen” haben protestiert. Mit Erfolg. Das Ost-Ampelmännchen hat offiziell seinen Platz in dem Dokument “Richtlinien für Lichtsignalanlagen” bekommen. Und nicht nur dort: Es ist bei Deutschen und auch bei vielen ausländischen Touristen Kult. Besucher fotografieren die Ampelmännchen gern. Und als Souvenir reisen die Männchen auf Postkarten, T-Shirts oder Tassen um die ganze Welt.</div><b>Wie hat der Vorschlag von Karl Peglau den Experten gefallen?</b>",
+      "opts": [
+        "Sie stimmten seiner Idee zu, weil sie von praktischer Bedeutung war.",
+        "Sie glaubten, dass bewegliche Zeichen gut zu unterscheiden sind.",
+        "Sie wollten einige Kleinigkeiten im Design der Bildzeichen verbessern.",
+        "Sie fanden, dass Peglaus neue Bildzeichen etwas größer sein sollten."
+      ],
+      "пояснення": "Розбір завдання №8 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger9",
+      "num": 9,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Kleines grünes Männchen</b><br><br>In anderen Ländern gibt es bis heute das Klischee: Deutsche warten auch um drei Uhr morgens in einer komplett leeren Straße an einer roten Ampel. Auch dann, wenn sie zu Fuß gehen. Das Klischee stimmt: Deutsche Fußgänger und Autofahrer halten sich an Ampeln – von den Alpen bis zur Nordsee und von Nordrhein- Westfalen bis nach Sachsen. Dort im Osten hat man zu den Ampeln sowieso eine sehr spezielle (und emotionale!) Beziehung.<br><br>Im Medizinischen Dienst des Verkehrswesens der Deutschen Demokratischen Republik (DDR) hat mehr als 30 Jahre lang ein Verkehrspsychologe mit dem Namen Karl Peglau gearbeitet. Am 13. Oktober 1961 hat er in Ostberlin seine Vorschläge für neue Ampelsymbole vorgestellt. Eines davon war ein sehr spezifisches Piktogramm für Fußgänger: das Ost-Ampelmännchen. Es ist ein bisschen dick, hat eine lustige Nase und trägt einen Hut. Die meisten assoziieren sofort das Wort <i>niedlich</i> mit dem kleinen Mann. Peglau weiß als Psychologe genau, warum er dieses Design gewählt hat: Wir vertrauen den Menschen schneller, die uns sympathisch sind.<br><br>Außerdem bekommt das Signal durch den Hut und den etwas dickeren Körper mehr Fläche. Es ist also besser zu sehen. Und das Design ist dynamisch: Das rote Ost-Ampelmännchen hat seine Arme oben. So zeigt es klar: Stopp, nicht weitergehen! Und das grüne Ost- Ampelmännchen geht mit ziemlich viel Schwung über die Straße. Auch Experten sagen: Peglaus Design ist sehr effektiv.<br><br>Trotzdem: Nach dem Ende der DDR sollte es weg. Die Politik war der Meinung, dass sein statischer Kollege aus dem Westen den Job in ganz Deutschland machen soll. Das aber war für viele Ostdeutsche ein Affront. Sie wollten ihr niedliches Ampelmännchen behalten. Karl Peglau und ein “Komitee zur Rettung der Ampelmännchen” haben protestiert. Mit Erfolg. Das Ost-Ampelmännchen hat offiziell seinen Platz in dem Dokument “Richtlinien für Lichtsignalanlagen” bekommen. Und nicht nur dort: Es ist bei Deutschen und auch bei vielen ausländischen Touristen Kult. Besucher fotografieren die Ampelmännchen gern. Und als Souvenir reisen die Männchen auf Postkarten, T-Shirts oder Tassen um die ganze Welt.</div><b>Zu welcher Entscheidung der Regierung haben die Proteste der Ostdeutschen geführt?</b>",
+      "opts": [
+        "Es wurde ein “Komitee zur Rettung der Ampelmännchen” gegründet.",
+        "Das Ost-Ampelmännchen wird auch nach dem Ende der DDR benutzt.",
+        "Das Ost-Ampelmännchen ist jetzt in dem vereinten Land überall zu sehen.",
+        "Karl Peglau konnte seine beruflichen Pflichten in ganz Deutschland erfüllen."
+      ],
+      "пояснення": "Розбір завдання №9 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger10",
+      "num": 10,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Kleines grünes Männchen</b><br><br>In anderen Ländern gibt es bis heute das Klischee: Deutsche warten auch um drei Uhr morgens in einer komplett leeren Straße an einer roten Ampel. Auch dann, wenn sie zu Fuß gehen. Das Klischee stimmt: Deutsche Fußgänger und Autofahrer halten sich an Ampeln – von den Alpen bis zur Nordsee und von Nordrhein- Westfalen bis nach Sachsen. Dort im Osten hat man zu den Ampeln sowieso eine sehr spezielle (und emotionale!) Beziehung.<br><br>Im Medizinischen Dienst des Verkehrswesens der Deutschen Demokratischen Republik (DDR) hat mehr als 30 Jahre lang ein Verkehrspsychologe mit dem Namen Karl Peglau gearbeitet. Am 13. Oktober 1961 hat er in Ostberlin seine Vorschläge für neue Ampelsymbole vorgestellt. Eines davon war ein sehr spezifisches Piktogramm für Fußgänger: das Ost-Ampelmännchen. Es ist ein bisschen dick, hat eine lustige Nase und trägt einen Hut. Die meisten assoziieren sofort das Wort <i>niedlich</i> mit dem kleinen Mann. Peglau weiß als Psychologe genau, warum er dieses Design gewählt hat: Wir vertrauen den Menschen schneller, die uns sympathisch sind.<br><br>Außerdem bekommt das Signal durch den Hut und den etwas dickeren Körper mehr Fläche. Es ist also besser zu sehen. Und das Design ist dynamisch: Das rote Ost-Ampelmännchen hat seine Arme oben. So zeigt es klar: Stopp, nicht weitergehen! Und das grüne Ost- Ampelmännchen geht mit ziemlich viel Schwung über die Straße. Auch Experten sagen: Peglaus Design ist sehr effektiv.<br><br>Trotzdem: Nach dem Ende der DDR sollte es weg. Die Politik war der Meinung, dass sein statischer Kollege aus dem Westen den Job in ganz Deutschland machen soll. Das aber war für viele Ostdeutsche ein Affront. Sie wollten ihr niedliches Ampelmännchen behalten. Karl Peglau und ein “Komitee zur Rettung der Ampelmännchen” haben protestiert. Mit Erfolg. Das Ost-Ampelmännchen hat offiziell seinen Platz in dem Dokument “Richtlinien für Lichtsignalanlagen” bekommen. Und nicht nur dort: Es ist bei Deutschen und auch bei vielen ausländischen Touristen Kult. Besucher fotografieren die Ampelmännchen gern. Und als Souvenir reisen die Männchen auf Postkarten, T-Shirts oder Tassen um die ganze Welt.</div><b>Wodurch wurde das Ost-Ampelmännchen im Ausland bekannt?</b>",
+      "opts": [
+        "durch weltweites Interesse für politische Ereignisse in Deutschland",
+        "durch Fotos von dem Ampelmännchen in ausländischen Medien",
+        "durch Waren mit Ampelmännchen, die ins Ausland exportiert wurden",
+        "durch Souvenirs mit Ampelmännchen, die Touristen nach Hause mitbrachten"
+      ],
+      "пояснення": "Розбір завдання №10 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger11",
+      "num": 11,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Aufgabe 3</b></div>Martin (15) sucht für sich einen Tanzkurs, wo er moderne Sporttänze lernen kann.",
+      "opts": [
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/ansa_35715.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/ansb_35715.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/ansc_35715.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/ansd_35715.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/anse_35715.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/ansf_35715.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/ansg_35715.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35715/ansh_35715.png\" style=\"max-height:230px;\">"
+      ],
+      "пояснення": "Розбір завдання №11 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger12",
+      "num": 12,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "Frau Stein mag sehr gern Schlagermusik aus ihrer Jugend und möchte am Wochenende ein Konzert besuchen.",
+      "opts": [
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/ansa_35716.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/ansb_35716.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/ansc_35716.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/ansd_35716.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/anse_35716.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/ansf_35716.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/ansg_35716.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35716/ansh_35716.png\" style=\"max-height:230px;\">"
+      ],
+      "пояснення": "Розбір завдання №12 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger13",
+      "num": 13,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "Frau Grün möchte, dass ihr vierjähriger Sohn Musikunterricht besucht und ein Musikinstrument spielen lernt.",
+      "opts": [
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/ansa_35717.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/ansb_35717.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/ansc_35717.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/ansd_35717.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/anse_35717.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/ansf_35717.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/ansg_35717.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35717/ansh_35717.png\" style=\"max-height:230px;\">"
+      ],
+      "пояснення": "Розбір завдання №13 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger14",
+      "num": 14,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "Herr Weber hat am Wochenende Geburtstag und möchte für seine Geburtstagsparty professionelle Life-Musik bestellen.",
+      "opts": [
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/ansa_35718.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/ansb_35718.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/ansc_35718.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/ansd_35718.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/anse_35718.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/ansf_35718.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/ansg_35718.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35718/ansh_35718.png\" style=\"max-height:230px;\">"
+      ],
+      "пояснення": "Розбір завдання №14 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger15",
+      "num": 15,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "Vera (20) möchte einen Tanzkurs für moderne Sporttänze besuchen und sucht sich entsprechende Kleidung.",
+      "opts": [
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/ansa_35719.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/ansb_35719.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/ansc_35719.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/ansd_35719.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/anse_35719.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/ansf_35719.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/ansg_35719.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35719/ansh_35719.png\" style=\"max-height:230px;\">"
+      ],
+      "пояснення": "Розбір завдання №15 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger16",
+      "num": 16,
+      "type": "radio",
+      "letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "text": "Peter (25) interessiert sich für klassische Musik und würde gerne in ein Konzert gehen.",
+      "opts": [
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/ansa_35720.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/ansb_35720.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/ansc_35720.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/ansd_35720.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/anse_35720.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/ansf_35720.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/ansg_35720.png\" style=\"max-height:230px;\">",
+        "<img src=\"https://zno.osvita.ua/doc/images/znotest/357/35720/ansh_35720.png\" style=\"max-height:230px;\">"
+      ],
+      "пояснення": "Розбір завдання №16 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger17",
+      "num": "17-22",
+      "type": "cloze",
+      "subIds": [
+        "ger17",
+        "ger18",
+        "ger19",
+        "ger20",
+        "ger21",
+        "ger22"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Aufgabe 4<br>“Hallo…?”</b></div>Viele Deutsche können nicht mehr ohne ihr Handy leben. Wenn sie es zu Hause vergessen, <b>(17) <select class=\"cloze-select\" id=\"sel-ger17\" onchange=\"window.checkCloze('ger17', ['ger17','ger18','ger19','ger20','ger21','ger22'])\"><option value=\"\" disabled selected></option><option value=\"A\">die meisten Deutschen sind immer erreichbar</option><option value=\"B\">manchmal telefoniert man auch unterwegs</option><option value=\"C\">in den öffentlichen Verkehrsmitteln sind aber viele genervt</option><option value=\"D\">bleibt das Handy bei fast allen aus</option><option value=\"E\">bekommen manche Panik</option><option value=\"F\">fühlen sie sich wohl</option><option value=\"G\">worum es in dem Gespräch geht</option><option value=\"H\">dass ihr Telefon geklingelt oder vibriert hat</option></select></b>: Vielleicht verpassen sie etwas Wichtiges?<br><br>Viele junge Leute kontrollieren ihr Handy alle zehn Minuten. Die meisten hören auch ein Phantomklingeln: Sie denken dann, <b>(18) <select class=\"cloze-select\" id=\"sel-ger18\" onchange=\"window.checkCloze('ger17', ['ger17','ger18','ger19','ger20','ger21','ger22'])\"><option value=\"\" disabled selected></option><option value=\"A\">die meisten Deutschen sind immer erreichbar</option><option value=\"B\">manchmal telefoniert man auch unterwegs</option><option value=\"C\">in den öffentlichen Verkehrsmitteln sind aber viele genervt</option><option value=\"D\">bleibt das Handy bei fast allen aus</option><option value=\"E\">bekommen manche Panik</option><option value=\"F\">fühlen sie sich wohl</option><option value=\"G\">worum es in dem Gespräch geht</option><option value=\"H\">dass ihr Telefon geklingelt oder vibriert hat</option></select></b>, auch wenn das nicht so war.<br><br><b>(19) <select class=\"cloze-select\" id=\"sel-ger19\" onchange=\"window.checkCloze('ger17', ['ger17','ger18','ger19','ger20','ger21','ger22'])\"><option value=\"\" disabled selected></option><option value=\"A\">die meisten Deutschen sind immer erreichbar</option><option value=\"B\">manchmal telefoniert man auch unterwegs</option><option value=\"C\">in den öffentlichen Verkehrsmitteln sind aber viele genervt</option><option value=\"D\">bleibt das Handy bei fast allen aus</option><option value=\"E\">bekommen manche Panik</option><option value=\"F\">fühlen sie sich wohl</option><option value=\"G\">worum es in dem Gespräch geht</option><option value=\"H\">dass ihr Telefon geklingelt oder vibriert hat</option></select></b>, wenn sie die Telefongespräche anderer Leute mithören müssen. Das Gehirn will dann automatisch wissen, <b>(20) <select class=\"cloze-select\" id=\"sel-ger20\" onchange=\"window.checkCloze('ger17', ['ger17','ger18','ger19','ger20','ger21','ger22'])\"><option value=\"\" disabled selected></option><option value=\"A\">die meisten Deutschen sind immer erreichbar</option><option value=\"B\">manchmal telefoniert man auch unterwegs</option><option value=\"C\">in den öffentlichen Verkehrsmitteln sind aber viele genervt</option><option value=\"D\">bleibt das Handy bei fast allen aus</option><option value=\"E\">bekommen manche Panik</option><option value=\"F\">fühlen sie sich wohl</option><option value=\"G\">worum es in dem Gespräch geht</option><option value=\"H\">dass ihr Telefon geklingelt oder vibriert hat</option></select></b>. Es versucht, Informationen zu ergänzen: Weghören ist deshalb schwer.<br><br><b>(21) <select class=\"cloze-select\" id=\"sel-ger21\" onchange=\"window.checkCloze('ger17', ['ger17','ger18','ger19','ger20','ger21','ger22'])\"><option value=\"\" disabled selected></option><option value=\"A\">die meisten Deutschen sind immer erreichbar</option><option value=\"B\">manchmal telefoniert man auch unterwegs</option><option value=\"C\">in den öffentlichen Verkehrsmitteln sind aber viele genervt</option><option value=\"D\">bleibt das Handy bei fast allen aus</option><option value=\"E\">bekommen manche Panik</option><option value=\"F\">fühlen sie sich wohl</option><option value=\"G\">worum es in dem Gespräch geht</option><option value=\"H\">dass ihr Telefon geklingelt oder vibriert hat</option></select></b>: Für manche ist das Stress, für andere Freiheit. Jeder Vierte nimmt sein Handy auch mit auf die Toilette. Nur beim Arzt, im Kino oder beim Gottesdienst <b>(22) <select class=\"cloze-select\" id=\"sel-ger22\" onchange=\"window.checkCloze('ger17', ['ger17','ger18','ger19','ger20','ger21','ger22'])\"><option value=\"\" disabled selected></option><option value=\"A\">die meisten Deutschen sind immer erreichbar</option><option value=\"B\">manchmal telefoniert man auch unterwegs</option><option value=\"C\">in den öffentlichen Verkehrsmitteln sind aber viele genervt</option><option value=\"D\">bleibt das Handy bei fast allen aus</option><option value=\"E\">bekommen manche Panik</option><option value=\"F\">fühlen sie sich wohl</option><option value=\"G\">worum es in dem Gespräch geht</option><option value=\"H\">dass ihr Telefon geklingelt oder vibriert hat</option></select></b>.",
+      "пояснення": "Розбір завдання №17-22 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger23",
+      "num": "23-27",
+      "type": "cloze",
+      "subIds": [
+        "ger23",
+        "ger24",
+        "ger25",
+        "ger26",
+        "ger27"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Aufgabe 5<br>Was heißt – Schaltjahr?</b></div>Alle vier Jahre hat ein Kalenderjahr nicht 365, sondern 366 <b>(23) <select class=\"cloze-select\" id=\"sel-ger23\" onchange=\"window.checkCloze('ger23', ['ger23','ger24','ger25','ger26','ger27'])\"><option value=\"\" disabled selected></option><option value=\"A\">Sonne</option><option value=\"B\">Ort</option><option value=\"C\">Geburtstag</option><option value=\"D\">Tage</option><option value=\"E\">Wochen</option><option value=\"F\">Datum</option><option value=\"G\">Stunden</option><option value=\"H\">Jahre</option></select></b>. Es gibt dann einen 29. Februar. 2024 ist wieder so ein Schaltjahr. Diese speziellen Jahre gibt es, weil es die Erde an 365 Tagen nicht komplett um die <b>(24) <select class=\"cloze-select\" id=\"sel-ger24\" onchange=\"window.checkCloze('ger23', ['ger23','ger24','ger25','ger26','ger27'])\"><option value=\"\" disabled selected></option><option value=\"A\">Sonne</option><option value=\"B\">Ort</option><option value=\"C\">Geburtstag</option><option value=\"D\">Tage</option><option value=\"E\">Wochen</option><option value=\"F\">Datum</option><option value=\"G\">Stunden</option><option value=\"H\">Jahre</option></select></b> schafft. Sie braucht eigentlich noch sechs <b>(25) <select class=\"cloze-select\" id=\"sel-ger25\" onchange=\"window.checkCloze('ger23', ['ger23','ger24','ger25','ger26','ger27'])\"><option value=\"\" disabled selected></option><option value=\"A\">Sonne</option><option value=\"B\">Ort</option><option value=\"C\">Geburtstag</option><option value=\"D\">Tage</option><option value=\"E\">Wochen</option><option value=\"F\">Datum</option><option value=\"G\">Stunden</option><option value=\"H\">Jahre</option></select></b> mehr. Nach vier Jahren ist das ein Tag. Wer am 29. Februar <b>(26) <select class=\"cloze-select\" id=\"sel-ger26\" onchange=\"window.checkCloze('ger23', ['ger23','ger24','ger25','ger26','ger27'])\"><option value=\"\" disabled selected></option><option value=\"A\">Sonne</option><option value=\"B\">Ort</option><option value=\"C\">Geburtstag</option><option value=\"D\">Tage</option><option value=\"E\">Wochen</option><option value=\"F\">Datum</option><option value=\"G\">Stunden</option><option value=\"H\">Jahre</option></select></b> hat, kann deshalb kaum am richtigen <b>(27) <select class=\"cloze-select\" id=\"sel-ger27\" onchange=\"window.checkCloze('ger23', ['ger23','ger24','ger25','ger26','ger27'])\"><option value=\"\" disabled selected></option><option value=\"A\">Sonne</option><option value=\"B\">Ort</option><option value=\"C\">Geburtstag</option><option value=\"D\">Tage</option><option value=\"E\">Wochen</option><option value=\"F\">Datum</option><option value=\"G\">Stunden</option><option value=\"H\">Jahre</option></select></b> feiern. In Jahren ohne Schalttag werden diese Menschen in Deutschland offiziell am 1. März ein Jahr älter.",
+      "пояснення": "Розбір завдання №23-27 з предмета «Німецька мова»."
+    },
+    {
+      "id": "ger28",
+      "num": "28-32",
+      "type": "cloze",
+      "subIds": [
+        "ger28",
+        "ger29",
+        "ger30",
+        "ger31",
+        "ger32"
+      ],
+      "text": "<div style=\"font-size:14px; color:#555; background:#f9f9f9; padding:10px; margin-bottom:15px; border-left:3px solid #ccc;\"><b>Aufgabe 6<br>Hamburgs neues Symbol</b></div>Es hat zehn Jahre gedauert. Aber im April soll der Plan wirklich Realität werden – ein Hotel auf einem 38 Meter hohen Bunker in Hamburg. Auf dem <b>(28) <select class=\"cloze-select\" id=\"sel-ger28\" onchange=\"window.checkCloze('ger28', ['ger28','ger29','ger30','ger31','ger32'])\"><option value=\"\" disabled selected></option><option value=\"A\">historisch</option><option value=\"B\">historische</option><option value=\"C\">historisches</option><option value=\"D\">historischen</option></select></b> Gebäude, gebaut von 1942 bis 1944, ist noch viel mehr passiert: Fünf neue Stockwerke <b>(29) <select class=\"cloze-select\" id=\"sel-ger29\" onchange=\"window.checkCloze('ger28', ['ger28','ger29','ger30','ger31','ger32'])\"><option value=\"\" disabled selected></option><option value=\"A\">ist</option><option value=\"B\">sind</option><option value=\"C\">hat</option><option value=\"D\">haben</option></select></b> es bekommen. Teil des Pionierprojekts sind zum Beispiel ein Café, ein Restaurant und eine große Halle <b>(30) <select class=\"cloze-select\" id=\"sel-ger30\" onchange=\"window.checkCloze('ger28', ['ger28','ger29','ger30','ger31','ger32'])\"><option value=\"\" disabled selected></option><option value=\"A\">in</option><option value=\"B\">für</option><option value=\"C\">über</option><option value=\"D\">neben</option></select></b> Sport- und Kulturevents. Außerdem gibt es noch einen Dachgarten mit Gastronomie. Der ist für alle offen und <b>(31) <select class=\"cloze-select\" id=\"sel-ger31\" onchange=\"window.checkCloze('ger28', ['ger28','ger29','ger30','ger31','ger32'])\"><option value=\"\" disabled selected></option><option value=\"A\">kostet</option><option value=\"B\">kosten</option><option value=\"C\">kostete</option><option value=\"D\">gekostet</option></select></b> keinen Eintritt. Rund 5000 Pflanzen stehen dort – und das Panorama über die Stadt ist grandios. Bekannt <b>(32) <select class=\"cloze-select\" id=\"sel-ger32\" onchange=\"window.checkCloze('ger28', ['ger28','ger29','ger30','ger31','ger32'])\"><option value=\"\" disabled selected></option><option value=\"A\">werden</option><option value=\"B\">werde</option><option value=\"C\">wurde</option><option value=\"D\">werdet</option></select></b> das Projekt deshalb unter dem Namen “Grüner Bunker”.",
+      "пояснення": "Розбір завдання №28-32 з предмета «Німецька мова»."
+    }
+  ]
+}

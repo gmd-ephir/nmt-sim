@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nmt-test.schema.json",
+  "title": "Специфікація тесту тренажера НМТ",
+  "description": "JSON-схема для опису тестових варіантів з математики, фізики, української мови, історії України та інших предметів НМТ.",
+  "type": "object",
+  "required": ["id", "title", "subject", "questions"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Унікальний ідентифікатор тесту (латиницею без пробілів, напр. 'math-demo-2026')."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Заголовок тесту, за яким користувач обирає потрібний тест у списку на сайті."
+    },
+    "subject": {
+      "type": "string",
+      "enum": ["ukr", "math", "hist", "phy", "bio", "che", "ukl", "geo", "eng", "ger", "fra", "spa"],
+      "description": "Код предмета (ukr, math, hist, phy, bio, che, ukl, geo, eng, ger, fra, spa)."
+    },
+    "subjectName": {
+      "type": "string",
+      "description": "Необов'язкова назва предмета українською мовою (підставляється автоматично за кодом subject, якщо не вказано)."
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Рекомендований час на виконання тесту у хвилинах (для режиму окремого тесту; у повному НМТ діє таймер 120 хв на блок)."
+    },
+    "author": {
+      "type": "string",
+      "description": "Автор або джерело тесту (необов'язково)."
+    },
+    "description": {
+      "type": "string",
+      "description": "Короткий опис тесту для відображення під заголовком при виборі."
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Масив завдань тесту.",
+      "items": {
+        "type": "object",
+        "required": ["id", "num", "type", "text", "пояснення"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Унікальний ідентифікатор завдання в межах тесту (напр. 'm1', 'u1')."
+          },
+          "num": {
+            "type": ["integer", "string"],
+            "description": "Номер завдання на панелі навігації (напр. 1 або '17-22' для cloze)."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["radio", "match", "text", "double_text", "triple_text", "cloze"],
+            "description": "Тип завдання."
+          },
+          "text": {
+            "type": "string",
+            "description": "Умова завдання (підтримує HTML-розмітку та формули LaTeX у роздільниках \\\\(...\\\\))."
+          },
+          "letters": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Позначення варіантів відповідей (напр. ['А', 'Б', 'В', 'Г', 'Д'] або ['A', 'B', 'C', 'D'])."
+          },
+          "opts": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Варіанти відповіді (для radio, match або структурованого triple_text з прапорцями)."
+          },
+          "pairs": {
+            "type": "array",
+            "description": "Лівий стовпчик для завдань на відповідність / послідовність (type: 'match').",
+            "items": {
+              "type": "object",
+              "required": ["n", "t"],
+              "properties": {
+                "n": { "type": "integer" },
+                "t": { "type": "string" }
+              }
+            }
+          },
+          "isSequence": {
+            "type": "boolean",
+            "description": "Якщо true (для type: 'match'), завдання відображається з інструкцією встановлення послідовності."
+          },
+          "tripleMode": {
+            "type": "string",
+            "enum": ["checkboxes", "inputs"],
+            "description": "Режим для triple_text: 'checkboxes' (вибір 3 із 7) або 'inputs' (3 поля введення цифр)."
+          },
+          "subIds": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Ідентифікатори пропусків для завдань типу cloze."
+          },
+          "blanks": {
+            "type": "array",
+            "description": "Структурований опис пропусків {{num}} для завдань типу cloze.",
+            "items": {
+              "type": "object",
+              "required": ["id", "num", "opts"],
+              "properties": {
+                "id": { "type": "string" },
+                "num": { "type": "integer" },
+                "opts": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "correct": { "type": "string" }
+              }
+            }
+          },
+          "points": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Максимальна кількість тестових балів за завдання (необов'язково, інакше визначається за правилами НМТ)."
+          },
+          "correct": {
+            "description": "Правильна відповідь: рядок ('A'/'А'/'12'), масив рядків або словник ({ '1': 'B', '2': 'A' }).",
+            "type": ["string", "number", "array", "object"]
+          },
+          "пояснення": {
+            "type": "string",
+            "description": "Пояснення до завдання (відображається після завершення тесту). Підтримує HTML і формули LaTeX."
+          }
+        }
+      }
+    }
+  }
+}

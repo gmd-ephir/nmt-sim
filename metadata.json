@@ -1,0 +1,6 @@
+{
+  "name": "Симулятор тестування НМТ",
+  "description": "Платформа для проходження тестів з математики, фізики, української мови та історії України з детальними поясненнями та підтримкою власних JSON-тестів.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
