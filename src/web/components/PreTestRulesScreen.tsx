@@ -5,6 +5,7 @@
 import React from 'react';
 import { SUBJECT_META } from '../../trainer';
 import type { ExamMode, SubjectId, TestDefinition } from '../../trainer';
+import { useNmtWebConfig } from '../config';
 
 interface PreTestRulesScreenProps {
   mode: ExamMode;
@@ -24,6 +25,7 @@ export const PreTestRulesScreen: React.FC<PreTestRulesScreenProps> = ({
   onStart,
   onBack,
 }) => {
+  const config = useNmtWebConfig();
   const subj4Genitive = SUBJECT_META[selectedSubject4]?.genitive ?? 'предмета на вибір';
   const singleDuration = singleTest?.durationMinutes ?? SUBJECT_META[selectedSingleSubject].defaultDurationMinutes;
 
@@ -33,7 +35,7 @@ export const PreTestRulesScreen: React.FC<PreTestRulesScreenProps> = ({
         {mode === 'full_nmt' ? (
           <>
             <h2 style={{ marginTop: 0 }}>
-              Тест &quot;Пробний НМТ-2026&quot; обмежений у часі (4 години).
+              Тест &quot;{config.preTestTitle}&quot; обмежений у часі (4 години).
             </h2>
             <p style={{ lineHeight: 1.6 }}>
               Національний мультипредметний тест (НМТ) містить завдання з навчальних предметів, а саме української мови, математики, історії України та{' '}

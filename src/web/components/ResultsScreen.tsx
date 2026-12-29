@@ -7,6 +7,7 @@
 
 import React, { useState } from 'react';
 import type { ExamResults, QuestionScoreResult } from '../../trainer';
+import { useNmtWebConfig } from '../config';
 import { Header } from './Header';
 import { MathHtml } from './MathHtml';
 
@@ -27,6 +28,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
   onChooseAnotherTest,
   onLogout,
 }) => {
+  const config = useNmtWebConfig();
   const [selectedSubjectIdx, setSelectedSubjectIdx] = useState(0);
   const [filter, setFilter] = useState<ReviewFilter>('all');
 
@@ -47,19 +49,10 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
     <div style={{ background: '#fff', minHeight: '100vh' }}>
       <Header studentName={results.studentName} onLogout={onLogout} />
 
-      <div
-        style={{
-          background: 'white',
-          padding: 20,
-          maxWidth: 960,
-          margin: '32px auto',
-          border: '1px solid #ccc',
-          boxShadow: '0 2px 10px rgba(0,0,0,0.05)',
-        }}
-      >
+      <div className="results-card">
         <div
           style={{
-            padding: 20,
+            padding: 16,
             background: '#f8f9fa',
             borderRadius: 4,
             marginBottom: 20,
@@ -71,15 +64,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
           {headerText}
         </div>
 
-        <div
-          style={{
-            border: '2px solid #c61036',
-            padding: 15,
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: 15,
-          }}
-        >
+        <div className="results-summary-box">
           <div
             style={{
               background: '#c61036',
@@ -91,13 +76,14 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
               justifyContent: 'center',
               alignItems: 'center',
               fontWeight: 'bold',
-              marginTop: 10,
+              marginTop: 4,
             }}
           >
             !
           </div>
 
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+          <div className="results-table-wrap">
+            <table style={{ width: '100%', minWidth: 500, borderCollapse: 'collapse', fontSize: 14 }}>
             <thead>
               <tr>
                 <th
@@ -195,7 +181,8 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                 </tr>
               ))}
             </tbody>
-          </table>
+            </table>
+          </div>
         </div>
 
         <div
@@ -210,29 +197,22 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
           Нижче наведено розбір завдань, правильні відповіді та детальні пояснення.
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 18 }}>
-          <button
-            type="button"
-            className="big-btn"
-            style={{ padding: '10px 28px', fontSize: 15 }}
-            onClick={onChooseAnotherTest}
-          >
-            Обрати інший тест ➔
-          </button>
-        </div>
+        {config.showChooseAnotherTest && (
+          <div style={{ textAlign: 'center', marginTop: 18 }}>
+            <button
+              type="button"
+              className="big-btn"
+              style={{ padding: '10px 28px', fontSize: 15 }}
+              onClick={onChooseAnotherTest}
+            >
+              Обрати інший тест ➔
+            </button>
+          </div>
+        )}
       </div>
 
-      {activeSubjectResult && (
-        <div
-          style={{
-            background: 'white',
-            padding: 24,
-            maxWidth: 960,
-            margin: '0 auto 40px auto',
-            border: '1px solid #dcdcdc',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
-          }}
-        >
+      {config.showExplanations && activeSubjectResult && (
+        <div className="results-review-card">
           <h3 style={{ marginTop: 0, marginBottom: 14, fontSize: 20, color: '#222' }}>
             Детальний розбір та пояснення
           </h3>
@@ -275,7 +255,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className={filter === 'all' ? 'btn-outline' : 'nav-btn'}
@@ -365,15 +345,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({
                       <MathHtml html={item.question.text} />
                     </div>
 
-                    <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                        gap: 12,
-                        fontSize: 14,
-                        marginBottom: 12,
-                      }}
-                    >
+                    <div className="results-answer-grid">
                       <div
                         style={{
                           padding: '10px 12px',

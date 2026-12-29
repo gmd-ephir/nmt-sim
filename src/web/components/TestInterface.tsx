@@ -19,6 +19,7 @@ import type {
   TestDefinition,
   TestQuestion,
 } from '../../trainer';
+import { useNmtWebConfig } from '../config';
 import { QuestionCard } from './QuestionCard';
 
 interface TestInterfaceProps {
@@ -47,8 +48,8 @@ function getTypeInstruction(q: TestQuestion, subject: SubjectId): string {
       return 'Завдання мають декілька варіантів відповіді, з яких лише ОДИН правильний. Виберіть правильний варіант та <b>ЗБЕРЕЖІТЬ</b>.';
     case 'match':
       return q.isSequence
-        ? 'Установіть послідовність. <b>Перетягуйте</b> варіанти у відповідні комірки та <b>ЗБЕРЕЖІТЬ</b>.'
-        : 'У завданнях на встановлення відповідності <b>перетягуйте</b> варіанти у комірки та <b>ЗБЕРЕЖІТЬ</b>.';
+        ? 'Установіть послідовність. <b>Перетягуйте</b> (або натискайте на) варіанти у відповідні комірки та <b>ЗБЕРЕЖІТЬ</b>.'
+        : 'У завданнях на встановлення відповідності <b>перетягуйте</b> (або натискайте на) варіанти у комірки та <b>ЗБЕРЕЖІТЬ</b>.';
     case 'cloze':
       return 'Оберіть правильні варіанти для всіх пропусків у тексті та натисніть <b>Зберегти відповіді</b>.';
     case 'double_text':
@@ -81,6 +82,7 @@ export const TestInterface: React.FC<TestInterfaceProps> = ({
   onDraftChange,
   onSaveQuestion,
 }) => {
+  const config = useNmtWebConfig();
   const questions = activeTest?.questions ?? [];
 
   // Підсвічуємо в сітці номер того завдання, яке зараз знаходиться у видимій зоні екрана.
@@ -127,7 +129,7 @@ export const TestInterface: React.FC<TestInterfaceProps> = ({
       <div className="left-panel">
         <div className="breadcrumbs">
           <span>
-            Іспит &gt; <span className="active-bread">Пробний НМТ-2026</span> &gt;{' '}
+            Іспит &gt; <span className="active-bread">{config.breadcrumbTitle}</span> &gt;{' '}
             {activeTest?.title ?? 'НМТ-2026'}
           </span>
 

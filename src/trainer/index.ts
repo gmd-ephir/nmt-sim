@@ -10,9 +10,12 @@ export {
   SUBJECT_LIST,
   SUBJECT_META,
   createTestCatalog,
+  extractTestsFromGlob,
   getQuestionCountDisplay,
   getTestsBySubject,
+  hasFullNmtSubjects,
   latinToDisplayLetter,
+  loadTestsFromUrls,
   normalizeLetterToLatin,
   parseTestJson,
 } from './registry';

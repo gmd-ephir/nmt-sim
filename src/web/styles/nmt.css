@@ -926,6 +926,148 @@ select {
   border-color: var(--primary-red);
 }
 
+.login-title {
+  color: var(--text-dark);
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.rules-card {
+  max-width: 960px;
+  width: 86%;
+  margin: 40px auto;
+  background: white;
+  padding: 40px 50px;
+  border-radius: 4px;
+  border: 1px solid #dcdcdc;
+  position: relative;
+  z-index: 9999;
+  line-height: 1.6;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.results-card {
+  background: white;
+  padding: 20px;
+  max-width: 960px;
+  width: calc(100% - 32px);
+  margin: 32px auto;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.results-review-card {
+  background: white;
+  padding: 24px;
+  max-width: 960px;
+  width: calc(100% - 32px);
+  margin: 0 auto 40px auto;
+  border: 1px solid #dcdcdc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.results-summary-box {
+  border: 2px solid #c61036;
+  padding: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.results-table-wrap {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.results-answer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.drag-item.touch-selected {
+  border: 2px solid var(--primary-red);
+  box-shadow: 0 0 0 3px rgba(198, 16, 54, 0.22);
+}
+
+.drop-zone.touch-target {
+  border-color: var(--primary-red);
+  background: #fff5f7;
+  cursor: pointer;
+}
+
+.question-text .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+
+.cloze-select {
+  max-width: 100%;
+}
+
+.ref-modal-window {
+  background: white;
+  width: 95%;
+  height: 95%;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.ref-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ============================================================================
+ * Планшети (до 1024px)
+ * ========================================================================== */
+@media (max-width: 1024px) {
+  .header,
+  .top-nav,
+  .info-plashka-container,
+  .main-layout {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .right-panel {
+    width: 230px;
+  }
+
+  .content-area {
+    padding: 22px;
+  }
+
+  .rules-card {
+    width: 94%;
+    padding: 28px 32px;
+  }
+}
+
+/* ============================================================================
+ * Малі планшети та великі телефони (до 900px)
+ * ========================================================================== */
 @media (max-width: 900px) {
   .header,
   .top-nav,
@@ -939,9 +1081,34 @@ select {
     flex-direction: column;
   }
 
+  .left-panel {
+    width: 100%;
+  }
+
+  /* Виносимо панель навігації номерів завдань над стрічкою питань на вузьких екранах */
   .right-panel {
+    order: -1;
     width: 100%;
     position: static;
+    box-sizing: border-box;
+  }
+
+  .grid-title {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 8px;
+    padding: 12px 14px;
+    max-height: 170px;
+    overflow-y: auto;
+  }
+
+  .grid-btn {
+    padding: 8px 4px;
+    font-size: 13px;
   }
 
   .match-wrapper {
@@ -955,5 +1122,269 @@ select {
 
   .info-text {
     max-width: 100%;
+  }
+
+  .timer-controls {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #instruction-area {
+    padding: 24px 18px;
+  }
+}
+
+/* ============================================================================
+ * Мобільні телефони (до 640px)
+ * ========================================================================== */
+@media (max-width: 640px) {
+  .overlay-screen {
+    padding: 12px;
+    justify-content: flex-start;
+    padding-top: 24px;
+  }
+
+  .login-title {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .name-input {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .big-btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .prestart-box {
+    width: 100% !important;
+    max-width: 100%;
+    padding: 18px 16px !important;
+  }
+
+  .prestart-box .btn-outline {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .prestart-header {
+    font-size: 17px;
+    margin-bottom: 14px;
+  }
+
+  .test-row {
+    padding: 14px;
+  }
+
+  .header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header-logo {
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .header-user {
+    font-size: 13px;
+    margin-left: auto;
+  }
+
+  .top-nav {
+    padding: 0 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    scrollbar-width: thin;
+  }
+
+  .top-nav a {
+    white-space: nowrap;
+    padding: 11px 2px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .info-plashka-container {
+    padding: 12px;
+  }
+
+  .info-plashka {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .btn-finish {
+    padding: 8px 14px;
+    font-size: 13px;
+    flex: 1 1 auto;
+  }
+
+  .timer-display {
+    font-size: 15px;
+    width: auto;
+  }
+
+  .main-layout {
+    padding: 0 12px 24px 12px;
+    gap: 12px;
+  }
+
+  .breadcrumbs {
+    padding: 10px 14px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .subject-tabs {
+    overflow-x: auto;
+  }
+
+  .subject-tabs div {
+    padding: 11px 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .content-area {
+    padding: 16px 14px;
+    min-height: auto;
+  }
+
+  .subject-title {
+    font-size: 20px;
+  }
+
+  .question-slide {
+    margin-bottom: 32px;
+    padding-bottom: 26px;
+  }
+
+  .question-number {
+    font-size: 17px;
+  }
+
+  .question-text {
+    font-size: 15px;
+  }
+
+  .answer-item {
+    padding: 10px 8px;
+    align-items: flex-start;
+  }
+
+  .answer-item input[type='radio'] {
+    margin-top: 3px;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+
+  .short-answer-input {
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .btn-save {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  /* На телефонах кожен рядок match розміщується вертикально (умова над коміркою) */
+  .match-left-col,
+  .match-right-col {
+    padding: 12px;
+  }
+
+  .match-row {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .match-arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+    font-size: 16px;
+    margin: -4px 0;
+  }
+
+  .drop-zone {
+    min-height: 54px;
+    width: 100%;
+  }
+
+  .drag-slot {
+    margin-bottom: 12px;
+    min-height: 48px;
+  }
+
+  .drag-item {
+    padding: 12px 38px 12px 12px;
+    font-size: 13px;
+  }
+
+  .rules-card {
+    width: calc(100% - 24px);
+    margin: 16px auto;
+    padding: 18px 16px;
+    font-size: 14px;
+  }
+
+  .results-card,
+  .results-review-card {
+    width: calc(100% - 24px);
+    margin: 16px auto;
+    padding: 14px;
+  }
+
+  .results-summary-box {
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .finish-modal {
+    padding: 18px 16px;
+    width: 100%;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-buttons > button {
+    width: 100%;
+  }
+
+  .unanswered-box {
+    flex-direction: column;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .ref-modal-window {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .ref-modal-header {
+    padding: 10px 14px;
   }
 }

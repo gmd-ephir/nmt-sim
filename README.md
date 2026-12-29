@@ -10,9 +10,10 @@
 2. [Тришарова архітектура та межі залежностей](#тришарова-архітектура-та-межі-залежностей)
 3. [Структура проєкту (карта файлів)](#структура-проєкту-карта-файлів)
 4. [Як працюють дані та як додати новий тест](#як-працюють-дані-та-як-додати-новий-тест)
-5. [Внутрішня будова рушія (`/src/trainer/`)](#внутрішня-будова-рушія-srctrainer)
-6. [Життєвий цикл інтерфейсу (`/src/web/`)](#життєвий-цикл-інтерфейсу-srcweb)
-7. [Команди для розробки та перевірки](#команди-для-розробки-та-перевірки)
+5. [Використання як підпроєкту в інших проєктах](#використання-як-підпроєкту-в-інших-проєктах)
+6. [Внутрішня будова рушія (`/src/trainer/`)](#внутрішня-будова-рушія-srctrainer)
+7. [Життєвий цикл інтерфейсу (`/src/web/`)](#життєвий-цикл-інтерфейсу-srcweb)
+8. [Команди для розробки та перевірки](#команди-для-розробки-та-перевірки)
 
 ---
 
@@ -55,7 +56,8 @@
 - [`index.html`](index.html) — HTML-шаблон із підключенням шрифту `Open Sans` (Google Fonts) та метаданих сторінки.
 - [`src/main.tsx`](src/main.tsx) — монтує React-дерево у `#root` та підключає глобальні стилі.
 - [`src/index.css`](src/index.css) — точка підключення Tailwind CSS, `katex/dist/katex.min.css` та `src/web/styles/nmt.css`.
-- [`src/App.tsx`](src/App.tsx) — композиція трьох шарів: збирає `/data/*.json` через `import.meta.glob`, створює `TestCatalog` та `NmtTrainerEngine`, передає рушій у `<NmtApp />` і знищує таймери при розмонтуванні.
+- [`src/index.ts`](src/index.ts) — єдина точка входу при підключенні як підпроєкту (реекспортує `/src/trainer/` і `/src/web/`).
+- [`src/App.tsx`](src/App.tsx) — композиція трьох шарів: збирає `/data/*.json` (або зовнішні JSON із `?tests=...`), передає їх у `<NmtTrainerRoot />` та підтримує `postMessage` для `<iframe>`.
 
 ### 1. Ядро тренажера (`/src/trainer/`)
 Публічний реекспорт: [`src/trainer/index.ts`](src/trainer/index.ts).
@@ -63,7 +65,7 @@
 | Файл | Призначення |
 | :--- | :--- |
 | [`types.ts`](src/trainer/types.ts) | Усі доменні типи та контракти: режими іспиту (`ExamMode`), стадії (`ScreenStage`), структура питання (`TestQuestion`), тесту (`TestDefinition`), каталогу (`TestCatalog`), знімку стану (`TrainerState`) і результатів (`ExamResults`). |
-| [`registry.ts`](src/trainer/registry.ts) | Метадані 12 предметів НМТ (`SUBJECT_META`, `SUBJECT_LIST`), нормалізація кириличних/латинських літер (`А–Д` ↔ `A–E`), парсинг і валідація JSON-тесту (`parseTestJson`), побудова каталогу (`createTestCatalog`) і вибірка тестів по предмету (`getTestsBySubject`). |
+| [`registry.ts`](src/trainer/registry.ts) | Метадані 12 предметів НМТ (`SUBJECT_META`, `SUBJECT_LIST`), нормалізація кириличних/латинських літер (`А–Д` ↔ `A–E`), парсинг і валідація JSON-тесту (`parseTestJson`), побудова каталогу (`createTestCatalog`), витяг із Vite glob (`extractTestsFromGlob`) та URL-завантажувач (`loadTestsFromUrls`). |
 | [`timer.ts`](src/trainer/timer.ts) | Незалежний зворотний таймер `CountdownTimer` (на `setInterval` із callback-ами тику та завершення) + форматувальники часу `formatHms` та `formatMs`. |
 | [`scoring.ts`](src/trainer/scoring.ts) | Перевірка відповідей усіх 6 типів (`evaluateQuestion`, включно з колізією колонок `match` та 0–3 б. за послідовність `isSequence`), підрахунок балів (`scoreTest`), переведення у приблизну шкалу НМТ 100–200 за порогами 15% (`estimateNmtScaleScore`) та форматування відповідей із текстом варіантів. |
 | [`engine.ts`](src/trainer/engine.ts) | Головний контролер `NmtTrainerEngine`: машина станів екранів, керування таймерами блоку і перерви, чернетки vs збережені відповіді (`draftAnswers` / `savedAnswers`), закладки, розмір шрифту, активне питання й фіналізація блоків. |
@@ -74,7 +76,9 @@
 
 | Файл | Призначення |
 | :--- | :--- |
-| [`NmtApp.tsx`](src/web/NmtApp.tsx) | Кореневий React-компонент UI: підписується на `NmtTrainerEngine`, керує модальними вікнами (правила користування, довідкові матеріали, підтвердження завершення), перемикає екрани за `state.stage` та запускає фіксовану 1-секундну заставку перед стартом. |
+| [`NmtTrainerRoot.tsx`](src/web/NmtTrainerRoot.tsx) | Готова plug-and-play обгортка для зовнішніх проєктів: приймає власні `tests` або `globModules`, `options` і `config`, самостійно створює `NmtTrainerEngine` та відкриває інтерфейс `/src/web/`. |
+| [`config.ts`](src/web/config.ts) | Конфігурація `NmtWebConfig` та React-контекст для налаштування назви, логотипа, режимів (`allowedModes`), довідкових PDF-ів, водяних знаків і показу пояснень. |
+| [`NmtApp.tsx`](src/web/NmtApp.tsx) | Кореневий React-компонент UI: автоматично підключає стилі (`katex` + `nmt.css`), підписується на `NmtTrainerEngine`, керує модальними вікнами та викликає `onComplete` / `onExit`. |
 | [`styles/nmt.css`](src/web/styles/nmt.css) | Повні CSS-стилі 1-в-1 із оригінального тренажера: палітра, типографіка, водяні знаки, панель навігації, сітка кнопок, картки питань, drag-and-drop комірки, стилі результатів та адаптивність. |
 | [`data/referenceSheets.ts`](src/web/data/referenceSheets.ts) | Реєстр офіційних PDF-довідників із `/data/dodmats/` (`math.pdf`, `phy.pdf`, `che.pdf`), підключених через Vite `?url`. |
 | [`components/Header.tsx`](src/web/components/Header.tsx) | Верхня червона смуга на екранах до старту тестування та на фінальних результатах. |
@@ -111,6 +115,89 @@
 4. Перезавантажте сторінку. Якщо для одного `subject` знайдено більше одного файлу, інтерфейс автоматично покаже вибір варіанта тесту за його заголовком (`title`).
 
 Повна специфікація JSON-формату: **[`data/README.md`](data/README.md)**.
+
+---
+
+## Використання як підпроєкту в інших проєктах
+
+Цей репозиторій можна підключати до інших React/Vite-проєктів (як Git-субмодуль, локальний workspace-пакет через `"file:../nmt-trainer"` або напряму імпортом із папки підпроєкту) і передавати йому **власні JSON-файли тестів** зі збереженням оригінального інтерфейсу `/src/web/`.
+
+### 1. Найпростіший спосіб (React + власні JSON-файли через `NmtTrainerRoot`)
+
+Стилі `katex` та [`nmt.css`](src/web/styles/nmt.css) підключаються автоматично всередині [`NmtApp.tsx`](src/web/NmtApp.tsx). Якщо в каталозі передано тести лише для частини предметів (напр. тільки математику), тренажер автоматично перемикається у режим окремого тесту (`single_subject`).
+
+```tsx
+import { NmtTrainerRoot } from 'nmt-trainer/web'; // або './submodules/nmt-trainer/src/web'
+import algebraTest from './my-tests/algebra.json';
+import geometryTest from './my-tests/geometry.json';
+
+export function MyCourseExamPage() {
+  return (
+    <NmtTrainerRoot
+      tests={[algebraTest, geometryTest]}
+      options={{
+        defaultName: 'Іван Франко',
+        initialMode: 'single_subject',
+        initialScreen: 'subject_selection', // або 'testing' для миттєвого старту
+        strictAntiCheat: false,
+      }}
+      config={{
+        appTitle: 'Математичний тренажер',
+        logoBadge: 'МТ',
+        allowedModes: ['single_subject'],
+        showReferenceMaterials: ['math'], // або false щоб приховати довідники
+        showWatermarks: false,
+      }}
+      onComplete={(results) => {
+        console.log('Результат учасника:', results);
+      }}
+      onExit={() => {
+        // Повернення до батьківського застосунку
+      }}
+    />
+  );
+}
+```
+
+### 2. Підхоплення цілої папки JSON-тестів через Vite `import.meta.glob`
+
+```tsx
+import { NmtTrainerRoot } from 'nmt-trainer';
+
+const myTestsGlob = import.meta.glob('./custom-data/*.json', { eager: true });
+
+export function EmbeddedTrainer() {
+  return <NmtTrainerRoot globModules={myTestsGlob} />;
+}
+```
+
+### 3. Низькорівневе керування (`NmtTrainerEngine` + `<NmtApp />`)
+
+Якщо батьківському проєкту потрібен прямий програмний доступ до методів рушія (`engine.finishExam`, `engine.switchSubject`, `engine.subscribe`):
+
+```tsx
+import { useMemo } from 'react';
+import { NmtTrainerEngine, createTestCatalog } from 'nmt-trainer/trainer';
+import { NmtApp } from 'nmt-trainer/web';
+
+const catalog = createTestCatalog([myTestJson]);
+const engine = new NmtTrainerEngine(catalog, {
+  initialScreen: 'testing',
+  initialSingleTestId: myTestJson.id,
+});
+
+// <NmtApp engine={engine} config={{ appTitle: 'Внутрішній іспит' }} />
+```
+
+### 4. Вбудовування через `<iframe>` та URL-параметри
+
+Зібраний застосунок (`npm run build`) підтримує конфігурацію через query-параметри та надсилає подію `window.parent.postMessage({ type: 'nmt-trainer:complete', results }, '*')` після завершення тесту:
+
+- `?tests=/custom/test1.json,/custom/test2.json` — завантаження зовнішніх JSON-тестів;
+- `?mode=single_subject` — режим (`single_subject` або `full_nmt`);
+- `?subject=math&testId=math-demo-2026` — попередній вибір предмета й варіанта;
+- `?screen=testing` — початковий екран (`login`, `rules`, `prestart`, `subject_selection`, `pre_test_rules`, `testing`);
+- `?name=Іван%20Франко&title=Мій%20Тренажер&hideRefs=1` — ПІБ, заголовок шапки та приховування довідників.
 
 ---
 

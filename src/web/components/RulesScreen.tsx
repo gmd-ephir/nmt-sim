@@ -22,20 +22,7 @@ export const RulesScreen: React.FC<RulesScreenProps> = ({
     <div id="rules-screen" style={{ background: 'white', minHeight: '100vh' }}>
       <Header studentName={studentName} onLogout={onLogout} showBottomBorder />
 
-      <div
-        style={{
-          maxWidth: '80%',
-          margin: '40px auto',
-          background: 'white',
-          padding: '40px 50px',
-          borderRadius: 4,
-          border: '1px solid #dcdcdc',
-          position: 'relative',
-          zIndex: 9999,
-          lineHeight: 1.6,
-          fontSize: 15,
-        }}
-      >
+      <div className="rules-card">
         <p style={{ textAlign: 'center' }}>Шановний учаснику / Шановна учаснице!</p>
         <p>
           Ви увійшли на персональну сторінку. <b>Перевірте</b>, будь ласка, чи зазначені в правому верхньому куті прізвище, ім’я, по батькові (за наявності) збігаються з Вашими. Якщо ні ‒ повідомте про це старшого інструктора.

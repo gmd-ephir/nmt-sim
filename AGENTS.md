@@ -6,7 +6,7 @@
 
 ## 1. Архітектура: 3 суворо ізольовані шари
 
-Проєкт побудований за тришаровою моделлю, з’єднаною лише у [`src/App.tsx`](src/App.tsx):
+Проєкт побудований за тришаровою моделлю, з’єднаною у [`src/App.tsx`](src/App.tsx) та публічній точці для зовнішніх підпроєктів [`src/index.ts`](src/index.ts):
 
 1. **`/src/trainer/` — Незалежне headless-ядро (TypeScript)**
    - Містить типи (`types.ts`), каталог і парсер JSON (`registry.ts`), таймер (`timer.ts`), рушій станів (`engine.ts`), систему оцінювання (`scoring.ts`) та публічну точку входу (`index.ts`).
@@ -16,9 +16,9 @@
      ```
 
 2. **`/src/web/` — Презентаційний вебінтерфейс (React + CSS)**
-   - Оркестратор `NmtApp.tsx` підписується на `NmtTrainerEngine` (`subscribe` + `getState`) і рендерить екрани в [`src/web/components/`](src/web/components/).
+   - Оркестратор `NmtApp.tsx` (а також plug-and-play обгортка `NmtTrainerRoot.tsx` для підключення як підпроєкту) підписується на `NmtTrainerEngine` (`subscribe` + `getState`) і рендерить екрани в [`src/web/components/`](src/web/components/).
+   - Приймає конфігурацію `NmtWebConfig` ([`src/web/config.ts`](src/web/config.ts)) і сам підключає `katex` + [`src/web/styles/nmt.css`](src/web/styles/nmt.css), щоб сторонні проєкти відкривали інтерфейс 1-в-1 без ручного копіювання стилів.
    - Імпортує типи й утиліти **лише** через публічний API `../trainer` (а не напряму з внутрішніх файлів ядра).
-   - Стилі зосереджені у [`src/web/styles/nmt.css`](src/web/styles/nmt.css) (шрифт `Open Sans`, основний акцент `--primary-red: #c61036`).
 
 3. **`/data/` — Дані тестів і довідкові матеріали**
    - `/data/*.json` — файли тестів, що автоматично підхоплюються в `src/App.tsx` через `import.meta.glob('/data/*.json', { eager: true })` (окрім `test.schema.json`).

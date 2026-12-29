@@ -53,6 +53,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   nextSubjectAction,
 }) => {
   const [dragVal, setDragVal] = useState<string | null>(null);
+  const [touchSelectedVal, setTouchSelectedVal] = useState<string | null>(null);
   const [overZone, setOverZone] = useState<number | null>(null);
 
   const letters = question.letters ?? [...LETTERS_CYRILLIC];
@@ -93,109 +94,143 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     const pairs = question.pairs ?? [];
 
     return (
-      <div className="match-wrapper">
-        <div className="match-left-col">
-          {pairs.map((p) => {
-            const assignedVal = matchMap[String(p.n)];
-            const optIdx = assignedVal
-              ? LETTERS_LATIN.indexOf(assignedVal as (typeof LETTERS_LATIN)[number])
-              : -1;
-            const assignedText = optIdx >= 0 ? opts[optIdx] : null;
-            const assignedLetter = optIdx >= 0 ? letters[optIdx] ?? LETTERS_CYRILLIC[optIdx] : '';
+      <div>
+        {touchSelectedVal && (
+          <div
+            style={{
+              fontSize: 13,
+              color: 'var(--primary-red)',
+              fontWeight: 600,
+              marginBottom: 10,
+              padding: '6px 10px',
+              background: '#fdf5f6',
+              border: '1px solid #f5c2c7',
+              borderRadius: 4,
+            }}
+          >
+            Обрано варіант «{letters[LETTERS_LATIN.indexOf(touchSelectedVal as (typeof LETTERS_LATIN)[number])] ?? touchSelectedVal}» — натисніть на порожню комірку, щоб вставити.
+          </div>
+        )}
+        <div className="match-wrapper">
+          <div className="match-left-col">
+            {pairs.map((p) => {
+              const assignedVal = matchMap[String(p.n)];
+              const optIdx = assignedVal
+                ? LETTERS_LATIN.indexOf(assignedVal as (typeof LETTERS_LATIN)[number])
+                : -1;
+              const assignedText = optIdx >= 0 ? opts[optIdx] : null;
+              const assignedLetter = optIdx >= 0 ? letters[optIdx] ?? LETTERS_CYRILLIC[optIdx] : '';
 
-            return (
-              <div className="match-row" key={p.n}>
-                <div className="match-q-block">
-                  {p.n}. <MathHtml html={p.t} />
-                </div>
-                <div className="match-arrow">➔</div>
-                <div
-                  className={`drop-zone ${overZone === p.n ? 'over' : ''}`}
-                  data-q={question.id}
-                  data-num={p.n}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setOverZone(p.n);
-                  }}
-                  onDragLeave={() => setOverZone((prev) => (prev === p.n ? null : prev))}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setOverZone(null);
-                    const dropped = e.dataTransfer?.getData('text/plain') || dragVal;
-                    if (dropped && !assignedVal) {
-                      handleMatchAssign(p.n, dropped);
-                    }
-                    setDragVal(null);
-                  }}
-                >
-                  {assignedVal && assignedText !== null ? (
-                    <div
-                      className="drag-item"
-                      draggable
-                      onDragStart={(e) => {
-                        setDragVal(assignedVal);
-                        e.dataTransfer?.setData('text/plain', assignedVal);
-                      }}
-                    >
-                      {assignedLetter}. <MathHtml html={assignedText} />
-                      <div
-                        className="remove-match-btn"
-                        title="Скасувати"
-                        onClick={() => handleMatchRemove(p.n)}
-                      >
-                        ×
-                      </div>
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div
-          className="match-right-col"
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault();
-            const dropped = e.dataTransfer?.getData('text/plain') || dragVal;
-            if (dropped) {
-              const current = { ...matchMap };
-              for (const key of Object.keys(current)) {
-                if (current[key] === dropped) delete current[key];
-              }
-              onDraftChange(current);
-            }
-            setDragVal(null);
-          }}
-        >
-          {opts.map((opt, idx) => {
-            const val = LETTERS_LATIN[idx] ?? String(idx + 1);
-            const letter = letters[idx] ?? LETTERS_CYRILLIC[idx] ?? val;
-            const isUsed = assignedValues.has(val);
-
-            return (
-              <div className="drag-slot" key={val} data-val={val}>
-                {!isUsed && (
+              return (
+                <div className="match-row" key={p.n}>
+                  <div className="match-q-block">
+                    {p.n}. <MathHtml html={p.t} />
+                  </div>
+                  <div className="match-arrow">➔</div>
                   <div
-                    className="drag-item"
-                    draggable
-                    data-val={val}
-                    onDragStart={(e) => {
-                      setDragVal(val);
-                      e.dataTransfer?.setData('text/plain', val);
+                    className={`drop-zone ${overZone === p.n ? 'over' : ''} ${touchSelectedVal && !assignedVal ? 'touch-target' : ''}`.trim()}
+                    data-q={question.id}
+                    data-num={p.n}
+                    onClick={() => {
+                      if (touchSelectedVal) {
+                        handleMatchAssign(p.n, touchSelectedVal);
+                        setTouchSelectedVal(null);
+                      }
                     }}
-                    onDragEnd={() => {
-                      setDragVal(null);
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setOverZone(p.n);
+                    }}
+                    onDragLeave={() => setOverZone((prev) => (prev === p.n ? null : prev))}
+                    onDrop={(e) => {
+                      e.preventDefault();
                       setOverZone(null);
+                      const dropped = e.dataTransfer?.getData('text/plain') || dragVal;
+                      if (dropped && !assignedVal) {
+                        handleMatchAssign(p.n, dropped);
+                      }
+                      setDragVal(null);
+                      setTouchSelectedVal(null);
                     }}
                   >
-                    {letter}. <MathHtml html={opt} />
+                    {assignedVal && assignedText !== null ? (
+                      <div
+                        className="drag-item"
+                        draggable
+                        onDragStart={(e) => {
+                          setDragVal(assignedVal);
+                          e.dataTransfer?.setData('text/plain', assignedVal);
+                        }}
+                      >
+                        {assignedLetter}. <MathHtml html={assignedText} />
+                        <div
+                          className="remove-match-btn"
+                          title="Скасувати"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleMatchRemove(p.n);
+                          }}
+                        >
+                          ×
+                        </div>
+                      </div>
+                    ) : null}
                   </div>
-                )}
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            className="match-right-col"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              const dropped = e.dataTransfer?.getData('text/plain') || dragVal;
+              if (dropped) {
+                const current = { ...matchMap };
+                for (const key of Object.keys(current)) {
+                  if (current[key] === dropped) delete current[key];
+                }
+                onDraftChange(current);
+              }
+              setDragVal(null);
+              setTouchSelectedVal(null);
+            }}
+          >
+            {opts.map((opt, idx) => {
+              const val = LETTERS_LATIN[idx] ?? String(idx + 1);
+              const letter = letters[idx] ?? LETTERS_CYRILLIC[idx] ?? val;
+              const isUsed = assignedValues.has(val);
+              const isTouchSelected = touchSelectedVal === val;
+
+              return (
+                <div className="drag-slot" key={val} data-val={val}>
+                  {!isUsed && (
+                    <div
+                      className={`drag-item ${isTouchSelected ? 'touch-selected' : ''}`.trim()}
+                      draggable
+                      data-val={val}
+                      onClick={() =>
+                        setTouchSelectedVal((prev) => (prev === val ? null : val))
+                      }
+                      onDragStart={(e) => {
+                        setDragVal(val);
+                        setTouchSelectedVal(null);
+                        e.dataTransfer?.setData('text/plain', val);
+                      }}
+                      onDragEnd={() => {
+                        setDragVal(null);
+                        setOverZone(null);
+                      }}
+                    >
+                      {letter}. <MathHtml html={opt} />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     );
@@ -240,7 +275,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           ? draftAnswer
           : {};
       return (
-        <div style={{ display: 'flex', gap: 20, alignItems: 'center', marginBottom: 15 }}>
+        <div
+          style={{
+            display: 'flex',
+            gap: 16,
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            marginBottom: 15,
+          }}
+        >
           <b>1.</b>
           <input
             type="text"
@@ -279,7 +322,15 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         };
 
         return (
-          <div style={{ display: 'flex', gap: 20, alignItems: 'center', marginBottom: 15 }}>
+          <div
+            style={{
+              display: 'flex',
+              gap: 14,
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              marginBottom: 15,
+            }}
+          >
             <b>1.</b>
             <input
               type="text"

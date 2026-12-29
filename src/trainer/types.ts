@@ -244,6 +244,23 @@ export interface TrainerEngineOptions {
   breakDurationMinutes?: number;
   /** Необов'язкове початкове значення поля ПІБ на екрані входу (за замовчуванням порожнє). */
   defaultName?: string;
+  /** Початковий режим проходження (`full_nmt` або `single_subject`). Якщо не задано, визначається за наявністю 4 предметів. */
+  initialMode?: ExamMode;
+  /** Початковий екран при запуску (наприклад `'subject_selection'` або `'testing'` для пропуску входу). */
+  initialScreen?: Extract<
+    ScreenStage,
+    'login' | 'rules' | 'prestart' | 'subject_selection' | 'pre_test_rules' | 'testing'
+  >;
+  /** Початковий предмет для режиму окремого тесту (`single_subject`). */
+  initialSingleSubject?: SubjectId;
+  /** Початковий ID тесту для режиму окремого тесту (задає також `initialSingleSubject`, якщо тест знайдено). */
+  initialSingleTestId?: string;
+  /** Початковий 4-й предмет за вибором у режимі `full_nmt`. */
+  initialSubject4?: SubjectId;
+  /** Початкові ID вибраних варіантів тестів для окремих предметів. */
+  initialTestIdsBySubject?: Partial<Record<SubjectId, string>>;
+  /** Коллбек, що викликається автоматично при завершенні тестування з підсумковими результатами. */
+  onComplete?: (results: ExamResults) => void;
 }
 
 /**

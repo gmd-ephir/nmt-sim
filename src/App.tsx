@@ -1,13 +1,18 @@
 /**
- * @fileoverview Точка композиції трьох незалежних шарів застосунку:
+ * @fileoverview Точка композиції трьох незалежних шарів застосунку та підтримка iframe/URL-конфігурації:
  * 1. `/data/*.json` — автоматично зчитуються на етапі збірки через Vite `import.meta.glob`;
- * 2. `/src/trainer/` — створює каталог тестів (`createTestCatalog`) і рушій (`NmtTrainerEngine`);
- * 3. `/src/web/` — відображає UI-оболонку (`<NmtApp engine={engine} />`).
+ * 2. `/src/trainer/` — створює каталог тестів та рушій (`NmtTrainerEngine`);
+ * 3. `/src/web/` — відображає UI-оболонку (`<NmtTrainerRoot />`).
+ *
+ * Також підтримує запуск із параметрами URL (наприклад `?tests=/my/test.json&mode=single_subject&screen=testing`)
+ * для вбудовування зібраного сайту через `<iframe>` у сторонні системи.
  */
 
-import { useEffect, useMemo } from 'react';
-import { NmtTrainerEngine, createTestCatalog } from './trainer';
-import { NmtApp } from './web';
+import { useEffect, useMemo, useState } from 'react';
+import { loadTestsFromUrls } from './trainer';
+import type { ExamMode, ExamResults, SubjectId, TrainerEngineOptions } from './trainer';
+import { NmtTrainerRoot } from './web';
+import type { NmtWebConfig } from './web';
 
 /**
  * Автоматичне виявлення всіх JSON-тестів у папці `/data/`.
@@ -15,39 +20,116 @@ import { NmtApp } from './web';
  */
 const dataModules = import.meta.glob('/data/*.json', { eager: true }) as Record<
   string,
-  { default?: unknown } | unknown
+  unknown
 >;
 
-/** Відфільтровує службову JSON-схему та витягує сирі об'єкти тестів із модулів Vite. */
-function extractRawTests(): unknown[] {
-  const rawTests: unknown[] = [];
-  for (const [filePath, mod] of Object.entries(dataModules)) {
-    if (filePath.endsWith('test.schema.json')) continue;
-    const payload =
-      mod && typeof mod === 'object' && 'default' in mod ? mod.default : mod;
-    if (payload) {
-      rawTests.push(payload);
-    }
-  }
-  return rawTests;
+interface UrlBootConfig {
+  testUrls: string[];
+  options: TrainerEngineOptions;
+  webConfig: NmtWebConfig;
 }
 
-/** Кореневий компонент, який ініціалізує рушій тренажера та очищує його таймери при виході. */
-export default function App() {
-  const engine = useMemo(() => {
-    const catalog = createTestCatalog(extractRawTests());
-    return new NmtTrainerEngine(catalog, {
+function readUrlBootConfig(): UrlBootConfig {
+  const params = new URLSearchParams(window.location.search);
+  const testsParam = params.get('tests') ?? '';
+  const testUrls = testsParam
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const modeParam = params.get('mode');
+  const initialMode: ExamMode | undefined =
+    modeParam === 'full_nmt' || modeParam === 'single_subject' ? modeParam : undefined;
+
+  const screenParam = params.get('screen');
+  const allowedScreens = new Set([
+    'login',
+    'rules',
+    'prestart',
+    'subject_selection',
+    'pre_test_rules',
+    'testing',
+  ]);
+  const initialScreen =
+    screenParam && allowedScreens.has(screenParam)
+      ? (screenParam as TrainerEngineOptions['initialScreen'])
+      : undefined;
+
+  const subjectParam = params.get('subject') as SubjectId | null;
+  const testIdParam = params.get('testId') ?? undefined;
+  const nameParam = params.get('name') ?? undefined;
+  const titleParam = params.get('title') ?? undefined;
+  const hideRefs = params.get('hideRefs') === '1' || params.get('hideRefs') === 'true';
+
+  return {
+    testUrls,
+    options: {
       strictAntiCheat: false,
       fullNmtBlockDurationMinutes: 120,
       breakDurationMinutes: 20,
-    });
-  }, []);
+      ...(nameParam !== undefined ? { defaultName: nameParam } : {}),
+      ...(initialMode ? { initialMode } : {}),
+      ...(initialScreen ? { initialScreen } : {}),
+      ...(subjectParam ? { initialSingleSubject: subjectParam } : {}),
+      ...(testIdParam ? { initialSingleTestId: testIdParam } : {}),
+    },
+    webConfig: {
+      ...(titleParam ? { appTitle: titleParam } : {}),
+      ...(hideRefs ? { showReferenceMaterials: false } : {}),
+    },
+  };
+}
+
+/** Кореневий компонент, який ініціалізує тренажер з локальних `/data/*.json` або зовнішніх URL-тестів. */
+export default function App() {
+  const boot = useMemo(() => readUrlBootConfig(), []);
+  const hasRemoteTests = boot.testUrls.length > 0;
+  const [remoteTests, setRemoteTests] = useState<unknown[] | null>(null);
 
   useEffect(() => {
+    if (!hasRemoteTests) return;
+    let cancelled = false;
+    loadTestsFromUrls(boot.testUrls).then((loaded) => {
+      if (!cancelled) {
+        setRemoteTests(loaded);
+      }
+    });
     return () => {
-      engine.destroy();
+      cancelled = true;
     };
-  }, [engine]);
+  }, [hasRemoteTests, boot.testUrls]);
 
-  return <NmtApp engine={engine} />;
+  const handleComplete = (results: ExamResults) => {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'nmt-trainer:complete', results }, '*');
+    }
+  };
+
+  if (hasRemoteTests && remoteTests === null) {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          minHeight: '100vh',
+          fontFamily: "'Open Sans', sans-serif",
+          color: '#444',
+          fontSize: 16,
+        }}
+      >
+        Завантаження тестів...
+      </div>
+    );
+  }
+
+  return (
+    <NmtTrainerRoot
+      tests={remoteTests && remoteTests.length > 0 ? remoteTests : undefined}
+      globModules={remoteTests && remoteTests.length > 0 ? undefined : dataModules}
+      options={boot.options}
+      config={boot.webConfig}
+      onComplete={handleComplete}
+    />
+  );
 }

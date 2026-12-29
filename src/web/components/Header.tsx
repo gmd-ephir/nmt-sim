@@ -3,6 +3,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useNmtWebConfig } from '../config';
 
 interface HeaderProps {
   /** ПІБ учасника, введене на екрані входу. */
@@ -19,6 +20,7 @@ export const Header: React.FC<HeaderProps> = ({
   onLogout,
   showBottomBorder = false,
 }) => {
+  const config = useNmtWebConfig();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -63,9 +65,9 @@ export const Header: React.FC<HeaderProps> = ({
             flexShrink: 0,
           }}
         >
-          НМТ
+          {config.logoBadge}
         </span>
-        <span>Тренажер НМТ-2026</span>
+        <span>{config.appTitle}</span>
       </div>
 
       <div
@@ -83,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({
               onLogout();
             }}
           >
-            Вийти
+            {config.exitLabel}
           </div>
         )}
       </div>

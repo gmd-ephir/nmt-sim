@@ -9,7 +9,13 @@
  * міг реагувати на зміни стану без прямого зв'язку рушія з React.
  */
 
-import { SUBJECT_META, getQuestionCountDisplay, getTestsBySubject } from './registry';
+import {
+  ELECTIVE_SUBJECT_IDS,
+  SUBJECT_META,
+  getQuestionCountDisplay,
+  getTestsBySubject,
+  hasFullNmtSubjects,
+} from './registry';
 import { scoreTest } from './scoring';
 import { CountdownTimer } from './timer';
 import type {
@@ -63,7 +69,13 @@ function isClozeComplete(q: TestQuestion, draft: AnswerValue | undefined): boole
  */
 export class NmtTrainerEngine {
   private readonly catalog: TestCatalog;
-  private readonly options: Required<TrainerEngineOptions>;
+  private readonly options: {
+    strictAntiCheat: boolean;
+    fullNmtBlockDurationMinutes: number;
+    breakDurationMinutes: number;
+    defaultName: string;
+    onComplete?: (results: ExamResults) => void;
+  };
   private readonly mainTimer = new CountdownTimer();
   private readonly breakTimer = new CountdownTimer();
   private readonly listeners = new Set<TrainerListener>();
@@ -71,7 +83,8 @@ export class NmtTrainerEngine {
 
   /**
    * Ініціалізує рушій тренажера на основі завантаженого каталогу тестів.
-   * Автоматично обирає перший доступний тест для кожного предмета як початковий вибір.
+   * Автоматично обирає перший доступний тест для кожного предмета та підтримує
+   * перевизначення стартового екрана/режиму/тесту при вбудовуванні як підпроєкту.
    */
   constructor(catalog: TestCatalog, options: TrainerEngineOptions = {}) {
     this.catalog = catalog;
@@ -80,6 +93,7 @@ export class NmtTrainerEngine {
       fullNmtBlockDurationMinutes: options.fullNmtBlockDurationMinutes ?? 120,
       breakDurationMinutes: options.breakDurationMinutes ?? 20,
       defaultName: options.defaultName ?? '',
+      onComplete: options.onComplete,
     };
 
     const defaultSelections: Partial<Record<SubjectId, string>> = {};
@@ -90,23 +104,72 @@ export class NmtTrainerEngine {
       }
     }
 
-    const defaultSingleSubject: SubjectId = catalog.bySubject.math.length > 0 ? 'math' : 'ukr';
-    const defaultSubject4: SubjectId = catalog.bySubject.phy.length > 0 ? 'phy' : 'eng';
+    if (options.initialTestIdsBySubject) {
+      for (const [subj, testId] of Object.entries(options.initialTestIdsBySubject) as Array<
+        [SubjectId, string | undefined]
+      >) {
+        if (testId && catalog.byId[testId]) {
+          defaultSelections[subj] = testId;
+        }
+      }
+    }
+
+    const explicitSingleTest = options.initialSingleTestId
+      ? catalog.byId[options.initialSingleTestId]
+      : undefined;
+
+    if (explicitSingleTest) {
+      defaultSelections[explicitSingleTest.subject] = explicitSingleTest.id;
+    }
+
+    const firstCatalogSubject = catalog.tests[0]?.subject;
+    const defaultSingleSubject: SubjectId =
+      explicitSingleTest?.subject ??
+      (options.initialSingleSubject && catalog.bySubject[options.initialSingleSubject]?.length > 0
+        ? options.initialSingleSubject
+        : catalog.bySubject.math.length > 0
+          ? 'math'
+          : catalog.bySubject.ukr.length > 0
+            ? 'ukr'
+            : firstCatalogSubject ?? 'math');
+
+    const firstElectiveWithTests = ELECTIVE_SUBJECT_IDS.find(
+      (id) => catalog.bySubject[id]?.length > 0,
+    );
+    const defaultSubject4: SubjectId =
+      options.initialSubject4 && catalog.bySubject[options.initialSubject4]?.length > 0
+        ? options.initialSubject4
+        : catalog.bySubject.phy.length > 0
+          ? 'phy'
+          : catalog.bySubject.eng.length > 0
+            ? 'eng'
+            : firstElectiveWithTests ?? 'phy';
+
+    const resolvedMode: ExamMode =
+      options.initialMode ?? (hasFullNmtSubjects(catalog) ? 'full_nmt' : 'single_subject');
+    const resolvedScreen = options.initialScreen ?? 'login';
+    const initialStudentName =
+      resolvedScreen === 'login'
+        ? this.options.defaultName
+        : this.options.defaultName.trim() || 'ПІБ';
 
     this.state = {
-      screen: 'login',
+      screen: resolvedScreen === 'testing' ? 'pre_test_rules' : resolvedScreen,
       navView: 'exam',
-      studentName: this.options.defaultName,
+      studentName: initialStudentName,
       nameError: null,
-      mode: 'full_nmt',
+      mode: resolvedMode,
       selectedSingleSubject: defaultSingleSubject,
-      selectedSingleTestId: defaultSelections[defaultSingleSubject] ?? '',
+      selectedSingleTestId:
+        explicitSingleTest?.id ?? defaultSelections[defaultSingleSubject] ?? '',
       selectedSubject4: defaultSubject4,
       selectedTestIdsBySubject: defaultSelections,
       currentBlock: 1,
-      block1Subjects: ['ukr', 'math'],
-      block2Subjects: ['hist', defaultSubject4],
-      activeSubject: 'ukr',
+      block1Subjects:
+        resolvedMode === 'single_subject' ? [defaultSingleSubject] : ['ukr', 'math'],
+      block2Subjects:
+        resolvedMode === 'single_subject' ? [] : ['hist', defaultSubject4],
+      activeSubject: resolvedMode === 'single_subject' ? defaultSingleSubject : 'ukr',
       activeQuestionId: '',
       timeLeftSeconds: this.options.fullNmtBlockDurationMinutes * 60,
       breakTimeLeftSeconds: this.options.breakDurationMinutes * 60,
@@ -129,6 +192,10 @@ export class NmtTrainerEngine {
       watermarkId: Math.floor(Math.random() * 90000) + 10000,
       results: null,
     };
+
+    if (resolvedScreen === 'testing') {
+      this.startTesting();
+    }
   }
 
   /** Повертає повний каталог тестів (для побудови списків предметів і варіантів). */
@@ -728,6 +795,8 @@ export class NmtTrainerEngine {
       referenceSubject: null,
       results,
     });
+
+    this.options.onComplete?.(results);
   }
 
   // ---------------------------------------------------------------------------

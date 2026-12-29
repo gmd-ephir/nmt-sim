@@ -217,7 +217,63 @@ export function parseTestJson(raw: unknown): TestDefinition {
 }
 
 /**
- * Створює каталог тестів із масиву сирих JSON-об'єктів.
+ * Витягує сирі об'єкти тестів із результату `import.meta.glob(..., { eager: true })`.
+ * Автоматично пропускає файли JSON-схеми (`test.schema.json`) і розгортає модулі `{ default }`.
+ */
+export function extractTestsFromGlob(globModules: Record<string, unknown>): unknown[] {
+  const rawTests: unknown[] = [];
+  for (const [filePath, mod] of Object.entries(globModules)) {
+    if (filePath.endsWith('test.schema.json') || filePath.endsWith('.schema.json')) continue;
+    const payload =
+      mod && typeof mod === 'object' && 'default' in mod
+        ? (mod as { default?: unknown }).default
+        : mod;
+    if (Array.isArray(payload)) {
+      rawTests.push(...payload);
+    } else if (payload) {
+      rawTests.push(payload);
+    }
+  }
+  return rawTests;
+}
+
+/**
+ * Асинхронно завантажує JSON-файли тестів за переліком URL (зручно для iframe або динамічного конфігу).
+ * Пропускає URL, що повернули помилку, або повертає розпарсені об'єкти/масиви тестів.
+ */
+export async function loadTestsFromUrls(urls: string[]): Promise<unknown[]> {
+  const results = await Promise.all(
+    urls.map(async (url) => {
+      const trimmed = url.trim();
+      if (!trimmed) return [];
+      try {
+        const res = await fetch(trimmed);
+        if (!res.ok) return [];
+        const data: unknown = await res.json();
+        return Array.isArray(data) ? data : [data];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return results.flat();
+}
+
+/**
+ * Перевіряє, чи містить каталог мінімальний набір предметів для повного 4-предметного НМТ
+ * (українська мова, математика, історія України та хоча б один предмет на вибір).
+ */
+export function hasFullNmtSubjects(catalog: TestCatalog): boolean {
+  const hasCore =
+    catalog.bySubject.ukr.length > 0 &&
+    catalog.bySubject.math.length > 0 &&
+    catalog.bySubject.hist.length > 0;
+  if (!hasCore) return false;
+  return ELECTIVE_SUBJECT_IDS.some((id) => catalog.bySubject[id].length > 0);
+}
+
+/**
+ * Створює каталог тестів із масиву сирих JSON-об'єктів (або вкладених масивів тестів).
  * Ігнорує невалідні файли або файли схем, запобігає дублікатам за `id`
  * та сортує тести всередині кожного предмета (демонстраційний варіант першим, далі за заголовком).
  */
@@ -238,7 +294,16 @@ export function createTestCatalog(rawTests: unknown[]): TestCatalog {
     spa: [],
   };
 
-  for (const raw of rawTests) {
+  const flatRaw: unknown[] = [];
+  for (const item of rawTests) {
+    if (Array.isArray(item)) {
+      flatRaw.push(...item);
+    } else if (item) {
+      flatRaw.push(item);
+    }
+  }
+
+  for (const raw of flatRaw) {
     try {
       const parsed = parseTestJson(raw);
       if (!byId[parsed.id]) {

@@ -5,6 +5,7 @@
 
 import React from 'react';
 import type { NavView, ReferenceSubject } from '../../trainer';
+import { useNmtWebConfig } from '../config';
 
 interface TopNavProps {
   navView: NavView;
@@ -13,6 +14,12 @@ interface TopNavProps {
   onOpenReference: (subj: ReferenceSubject) => void;
 }
 
+const REFERENCE_TABS: Array<{ id: string; subject: ReferenceSubject; label: string }> = [
+  { id: 'ref-math', subject: 'math', label: 'Математика: довідкові матеріали' },
+  { id: 'ref-physics', subject: 'phy', label: 'Фізика: довідкові матеріали' },
+  { id: 'ref-chemistry', subject: 'che', label: 'Хімія: довідкові матеріали' },
+];
+
 /** Панель вкладок швидкого доступу до тесту, довідників та інструкції. */
 export const TopNav: React.FC<TopNavProps> = ({
   navView,
@@ -20,6 +27,15 @@ export const TopNav: React.FC<TopNavProps> = ({
   onSelectNav,
   onOpenReference,
 }) => {
+  const { showReferenceMaterials } = useNmtWebConfig();
+
+  const visibleRefs =
+    showReferenceMaterials === false
+      ? []
+      : Array.isArray(showReferenceMaterials)
+        ? REFERENCE_TABS.filter((tab) => showReferenceMaterials.includes(tab.subject))
+        : REFERENCE_TABS;
+
   return (
     <div className="top-nav">
       <a
@@ -29,15 +45,11 @@ export const TopNav: React.FC<TopNavProps> = ({
       >
         Іспит
       </a>
-      <a id="ref-math" onClick={() => onOpenReference('math')}>
-        Математика: довідкові матеріали
-      </a>
-      <a id="ref-physics" onClick={() => onOpenReference('phy')}>
-        Фізика: довідкові матеріали
-      </a>
-      <a id="ref-chemistry" onClick={() => onOpenReference('che')}>
-        Хімія: довідкові матеріали
-      </a>
+      {visibleRefs.map((tab) => (
+        <a key={tab.id} id={tab.id} onClick={() => onOpenReference(tab.subject)}>
+          {tab.label}
+        </a>
+      ))}
       <a
         id="nav-instruction"
         className={navView === 'instruction' && !activeReference ? 'active' : ''}

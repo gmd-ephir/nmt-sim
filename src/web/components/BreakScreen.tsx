@@ -26,7 +26,8 @@ export const BreakScreen: React.FC<BreakScreenProps> = ({
         style={{
           background: '#fff',
           borderColor: 'var(--border-color)',
-          width: 600,
+          width: '100%',
+          maxWidth: 600,
           padding: '20px 30px',
           margin: '0 auto',
           textAlign: 'center',

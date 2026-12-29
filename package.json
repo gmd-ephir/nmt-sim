@@ -1,8 +1,15 @@
 {
-  "name": "react-example",
+  "name": "nmt-trainer",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./trainer": "./src/trainer/index.ts",
+    "./web": "./src/web/index.ts",
+    "./styles.css": "./src/web/styles/nmt.css",
+    "./schema": "./data/test.schema.json"
+  },
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",

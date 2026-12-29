@@ -3,6 +3,7 @@
  */
 
 import React from 'react';
+import { useNmtWebConfig } from '../config';
 
 interface LoginScreenProps {
   /** Поточне значення поля ПІБ. */
@@ -20,21 +21,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   onNameChange,
   onSubmit,
 }) => {
+  const config = useNmtWebConfig();
+
   return (
     <div id="screen-login" className="overlay-screen">
-      <h1
-        style={{
-          color: 'var(--text-dark)',
-          fontSize: 32,
-          marginBottom: 20,
-          textAlign: 'center',
-          fontWeight: 'bold',
-        }}
-      >
-        ПРОБНИЙ НАЦІОНАЛЬНИЙ МУЛЬТИПРЕДМЕТНИЙ ТЕСТ — 2026
+      <h1 className="login-title">
+        {config.loginTitle}
       </h1>
       <p style={{ fontSize: 18, marginBottom: 20, color: '#555', textAlign: 'center' }}>
-        Будь ласка, впишіть своє ПІБ для початку тестування.
+        {config.loginSubtitle}
       </p>
 
       {nameError && (

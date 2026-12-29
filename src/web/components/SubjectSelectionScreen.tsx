@@ -13,6 +13,7 @@ import {
   getTestsBySubject,
 } from '../../trainer';
 import type { ExamMode, SubjectId, TestCatalog } from '../../trainer';
+import { useNmtWebConfig } from '../config';
 
 interface SubjectSelectionScreenProps {
   catalog: TestCatalog;
@@ -44,7 +45,10 @@ export const SubjectSelectionScreen: React.FC<SubjectSelectionScreenProps> = ({
   onSelectTestForSubject,
   onConfirm,
 }) => {
+  const config = useNmtWebConfig();
   const coreSubjects: SubjectId[] = ['math', 'phy', 'ukr', 'hist'];
+  const effectiveMode: ExamMode =
+    config.allowedModes.includes(mode) ? mode : config.allowedModes[0];
 
   /**
    * Рендерить селектор тесту за заголовком (коли для предмета > 1 тесту)
@@ -122,7 +126,8 @@ export const SubjectSelectionScreen: React.FC<SubjectSelectionScreenProps> = ({
         style={{
           background: '#fff',
           borderColor: 'var(--border-color)',
-          width: 560,
+          width: '100%',
+          maxWidth: 560,
           padding: '22px 30px',
           margin: '0 auto',
           maxHeight: '92vh',
@@ -136,42 +141,49 @@ export const SubjectSelectionScreen: React.FC<SubjectSelectionScreenProps> = ({
           Вибір тесту та формату проходження
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            gap: 8,
-            marginBottom: 16,
-            borderBottom: '1px solid var(--border-color)',
-            paddingBottom: 12,
-          }}
-        >
-          <button
-            type="button"
-            className={mode === 'full_nmt' ? 'big-btn' : 'btn-outline'}
+        {config.allowedModes.length > 1 && (
+          <div
             style={{
-              flex: 1,
-              padding: '9px 12px',
-              fontSize: 14,
+              display: 'flex',
+              gap: 8,
+              flexWrap: 'wrap',
+              marginBottom: 16,
+              borderBottom: '1px solid var(--border-color)',
+              paddingBottom: 12,
             }}
-            onClick={() => onModeChange('full_nmt')}
           >
-            Повний НМТ (4 предмети)
-          </button>
-          <button
-            type="button"
-            className={mode === 'single_subject' ? 'big-btn' : 'btn-outline'}
-            style={{
-              flex: 1,
-              padding: '9px 12px',
-              fontSize: 14,
-            }}
-            onClick={() => onModeChange('single_subject')}
-          >
-            Окремий тест (на вибір)
-          </button>
-        </div>
+            {config.allowedModes.includes('full_nmt') && (
+              <button
+                type="button"
+                className={effectiveMode === 'full_nmt' ? 'big-btn' : 'btn-outline'}
+                style={{
+                  flex: '1 1 200px',
+                  padding: '9px 12px',
+                  fontSize: 14,
+                }}
+                onClick={() => onModeChange('full_nmt')}
+              >
+                Повний НМТ (4 предмети)
+              </button>
+            )}
+            {config.allowedModes.includes('single_subject') && (
+              <button
+                type="button"
+                className={effectiveMode === 'single_subject' ? 'big-btn' : 'btn-outline'}
+                style={{
+                  flex: '1 1 200px',
+                  padding: '9px 12px',
+                  fontSize: 14,
+                }}
+                onClick={() => onModeChange('single_subject')}
+              >
+                Окремий тест (на вибір)
+              </button>
+            )}
+          </div>
+        )}
 
-        {mode === 'full_nmt' ? (
+        {effectiveMode === 'full_nmt' ? (
           <>
             <p style={{ lineHeight: 1.4, fontSize: 14, marginBottom: 12 }}>
               Вкажіть <b>один</b> навчальний предмет, який Ви бажаєте складати як 4-й предмет за вибором.
@@ -235,11 +247,16 @@ export const SubjectSelectionScreen: React.FC<SubjectSelectionScreenProps> = ({
                 const meta = SUBJECT_META[subjId];
                 const testsCount = getTestsBySubject(catalog, subjId).length;
                 return (
-                  <label key={subjId} className="answer-item" style={{ padding: 6 }}>
+                  <label
+                    key={subjId}
+                    className="answer-item"
+                    style={{ padding: 6, opacity: testsCount === 0 ? 0.5 : 1 }}
+                  >
                     <input
                       type="radio"
                       name="singleSubject"
                       value={subjId}
+                      disabled={testsCount === 0}
                       checked={selectedSingleSubject === subjId}
                       onChange={() => onSelectSingleSubject(subjId)}
                     />

@@ -7,6 +7,7 @@
 
 import React from 'react';
 import type { ReferenceSubject } from '../../trainer';
+import { useNmtWebConfig } from '../config';
 import { REFERENCE_SHEETS } from '../data/referenceSheets';
 
 interface ReferenceModalProps {
@@ -27,50 +28,30 @@ export const ReferenceModal: React.FC<ReferenceModalProps> = ({
   onZoom,
   onClose,
 }) => {
+  const config = useNmtWebConfig();
   if (!subject) return null;
 
-  const sheet = REFERENCE_SHEETS[subject];
+  const baseSheet = REFERENCE_SHEETS[subject];
+  const sheet = { ...baseSheet, ...(config.referenceSheets[subject] ?? {}) };
   const zoomPercent = Math.round(zoom * 100);
   const pdfSrc = `${sheet.pdfUrl}#zoom=${zoomPercent}&toolbar=1&navpanes=0`;
 
   return (
-    <div id="reference-modal-overlay" className="modal-overlay" style={{ zIndex: 100005 }}>
-      <div
-        style={{
-          background: 'white',
-          width: '95%',
-          height: '95%',
-          borderRadius: 8,
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '15px 30px',
-            background: '#f5f5f5',
-            borderBottom: '1px solid #ddd',
-            flexWrap: 'wrap',
-            gap: 10,
-          }}
-        >
-          <h3 style={{ margin: 0, color: '#333' }}>{sheet.heading}</h3>
+    <div id="reference-modal-overlay" className="modal-overlay" style={{ zIndex: 100005, padding: 0 }}>
+      <div className="ref-modal-window">
+        <div className="ref-modal-header">
+          <h3 style={{ margin: 0, color: '#333', fontSize: 17 }}>{sheet.heading}</h3>
 
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 14, color: '#666', marginRight: 4 }}>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 13, color: '#666' }}>
               Масштаб ({zoomPercent}%):
             </span>
             <button
               type="button"
               onClick={() => onZoom(0.25)}
               style={{
-                padding: '5px 15px',
-                fontSize: 18,
+                padding: '5px 12px',
+                fontSize: 16,
                 cursor: 'pointer',
                 border: '1px solid #ccc',
                 borderRadius: 4,
@@ -84,8 +65,8 @@ export const ReferenceModal: React.FC<ReferenceModalProps> = ({
               type="button"
               onClick={() => onZoom(-0.25)}
               style={{
-                padding: '5px 15px',
-                fontSize: 18,
+                padding: '5px 12px',
+                fontSize: 16,
                 cursor: 'pointer',
                 border: '1px solid #ccc',
                 borderRadius: 4,
@@ -100,8 +81,8 @@ export const ReferenceModal: React.FC<ReferenceModalProps> = ({
               href={sheet.pdfUrl}
               download={sheet.fileName}
               style={{
-                padding: '7px 14px',
-                fontSize: 14,
+                padding: '6px 12px',
+                fontSize: 13,
                 color: '#333',
                 textDecoration: 'none',
                 border: '1px solid #ccc',
@@ -117,7 +98,7 @@ export const ReferenceModal: React.FC<ReferenceModalProps> = ({
               type="button"
               onClick={onClose}
               className="big-btn"
-              style={{ width: 'auto', padding: '10px 20px', fontSize: 16, marginLeft: 10 }}
+              style={{ width: 'auto', padding: '8px 16px', fontSize: 14 }}
             >
               Повернутися до тесту ➔
             </button>
